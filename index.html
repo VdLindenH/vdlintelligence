@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VDLIntelligence</title>
-<meta name="description" content="VDLIntelligence: data-engineering, apps en webapps. Eigen apps en webapps, AI-toepassingen en data-integratie.">
+<meta name="description" content="VDLIntelligence maakt apps en webapps: MediRust, EnergieVriend, SpecsMapper, Verhuurmap en CanopyNote. Ook AI-toepassingen en bouwen in opdracht.">
+<link rel="alternate" hreflang="nl" href="https://vdlintelligence.nl/">
+<link rel="alternate" hreflang="en" href="https://vdlintelligence.nl/en/">
+<link rel="alternate" hreflang="de" href="https://vdlintelligence.nl/de/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -58,6 +61,15 @@
   a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
   footer { margin-top:.25rem; font-family:var(--mono); font-size:.75rem; color:var(--zacht); }
   .fotobron a { color:inherit; }
+  .app-taal { margin-left:.45rem; font-family:var(--mono); font-weight:500; font-size:.6875rem; letter-spacing:.04em; padding:.05rem .4rem;
+    border:1px solid var(--lijn); border-radius:999px; color:var(--zacht); vertical-align:2px; text-shadow:none; }
+  .taalwissel { position:absolute; top:clamp(18px,4vh,40px); right:max(20px,5vw); display:flex; align-items:center; gap:.15rem;
+    padding:.25rem .35rem .25rem .55rem; border:1px solid var(--accent); border-radius:999px; background:rgba(15,111,122,.72);
+    font-family:var(--mono); font-size:.8125rem; letter-spacing:.06em; text-shadow:none; box-shadow:0 2px 12px rgba(0,0,0,.3); }
+  .taalwissel svg { width:1.05rem; height:1.05rem; margin-right:.3rem; fill:none; stroke:var(--accent); stroke-width:1.5; }
+  .taalwissel a, .taalwissel .nu { padding:.12rem .5rem; border-radius:999px; color:var(--ink); text-decoration:none; }
+  .taalwissel a:hover { background:rgba(255,255,255,.18); }
+  .taalwissel .nu { background:var(--accent); color:#0d1a21; font-weight:500; }
   @media (max-width: 860px) {
     .pagina { grid-template-columns:1fr; grid-template-rows:auto; }
     .rol, .apps, .contact { grid-column:1; grid-row:auto; justify-self:stretch; max-width:none; }
@@ -65,16 +77,16 @@
     :root { --waas2:rgba(6,18,26,.38); }
   }
 </style></head><body><main class="pagina">
+  <nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><span class="nu" lang="nl" title="Nederlands" aria-current="page">NL</span><a href="en/" hreflang="en" lang="en" title="English">EN</a><a href="de/" hreflang="de" lang="de" title="Deutsch">DE</a></nav>
   <section class="groep rol">
     <div class="merk"><svg class="logo-tegel" viewBox="0 6 52 52" aria-hidden="true"><defs><linearGradient id="tB2_raster" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f7a"/><stop offset="1" stop-color="#25aab4"/></linearGradient></defs><rect x="0" y="6" width="52" height="52" rx="12" fill="url(#tB2_raster)"/><rect x="9.0" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="15.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="9.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="27.5" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="34.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="9.0" y="40.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="21.5" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/></svg><span><b>VDL</b><span>Intelligence</span></span></div>
-    <h1>Data-engineering, apps en webapps</h1>
-    <p class="ondertitel">Van vraag tot praktisch resultaat</p>
-    <p class="intro">Zelfstandig bouw ik apps en webapps, van eerste idee tot werkend product. Daarbij maak ik ook AI-toepassingen die met eigen documenten en gegevens werken. Mijn basis is ruime ervaring als data-engineer, eerst in loondienst en later als zelfstandige: koppelingen en datastromen die betrouwbaar en efficiënt werken.</p>
-    <p class="intro">Is er een idee voor een app of webapp?<br>Laat het me weten, dan bouw ik die graag in opdracht.</p>
+    <h1>Apps en webapps</h1>
+    <p class="ondertitel">Van idee tot werkend product</p>
+    <p class="intro">VDLIntelligence bouwt apps die een concreet probleem oplossen voor een duidelijke groep gebruikers, van particulieren tot vakmensen en bedrijven. Waar AI het werk sneller of makkelijker maakt, zit het erin.</p>
+    <p class="intro">Een idee voor een app of webapp? Neem contact op.<br>Ook bouwen in opdracht is mogelijk.</p>
     <h2>Expertise</h2>
     <div class="expertise">
-      <div><h3>Data</h3><ul class="tags"><li>SQL</li><li>Python</li><li>API-data-extractie</li><li>Informatica PowerCenter</li><li>Azure</li><li>dbt</li></ul></div>
-      <div><h3>Apps en webapps</h3><ul class="tags"><li>Webapps</li><li>Android-apps</li><li>Betalen en accounts</li><li>Hosting in de cloud</li></ul></div>
+      <div><h3>Apps en webapps</h3><ul class="tags"><li>Webapps</li><li>Android-apps</li><li>Python</li><li>Betalen en accounts</li><li>Hosting in de cloud</li></ul></div>
       <div><h3>AI</h3><ul class="tags"><li>LLM-toepassingen</li><li>Claude API</li><li>Documentextractie</li><li>RAG</li><li>Vectorzoeken</li></ul></div>
     </div>
     <p class="noot">En meer.</p>
@@ -86,7 +98,9 @@
       <li><a href="https://medirust.nl"><span class="app-naam">MediRust</span><span class="app-wat">medicijnherinneringen voor ouderen</span><span class="app-url">medirust.nl ↗</span></a></li>
       <li><a href="https://energievriend.nl"><span class="app-naam">EnergieVriend</span><span class="app-wat">onafhankelijk energieplan voor je huis</span><span class="app-url">energievriend.nl ↗</span></a></li>
       <li><a href="https://energievriend.nl/adviseurs"><span class="app-naam">EnergieVriend Pro</span><span class="app-wat">rekenhulp voor energieadviseurs en&nbsp;‑coaches: woningen, VvE's en bedrijfsdaken</span><span class="app-url">energievriend.nl/adviseurs ↗</span></a></li>
-      <li><a href="https://specsmapper.com/nl/"><span class="app-naam">SpecsMapper</span><span class="app-wat">internationale webapp die pdf-datasheets omzet naar ETIM-productdata, voor fabrikanten en importeurs</span><span class="app-url">specsmapper.com ↗</span></a></li>
+      <li><a href="https://specsmapper.com/nl/"><span class="app-naam">SpecsMapper<span class="app-taal">NL · EN · DE</span></span><span class="app-wat">webapp die pdf-datasheets omzet naar ETIM-productdata, voor fabrikanten en importeurs</span><span class="app-url">specsmapper.com ↗</span></a></li>
+      <li><a href="https://verhuurmap.nl"><span class="app-naam">Verhuurmap</span><span class="app-wat">tools voor particuliere verhuurders</span><span class="app-url">verhuurmap.nl ↗</span></a></li>
+      <li><a href="https://canopynote.com"><span class="app-naam">CanopyNote<span class="app-taal">EN</span></span><span class="app-wat">boomschema en rapport voor boomadviseurs</span><span class="app-url">canopynote.com ↗</span></a></li>
     </ul>
   </section>
 
