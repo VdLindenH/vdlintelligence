@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technieken | VDLIntelligence</title>
+<meta name="description" content="Welke technieken ik gebruik in mijn apps en webapps, van Android en Flutter tot taalmodellen, RAG en machine learning.">
+<link rel="canonical" href="https://vdlintelligence.nl/technieken/">
+<link rel="alternate" hreflang="nl" href="https://vdlintelligence.nl/technieken/">
+<link rel="alternate" hreflang="en" href="https://vdlintelligence.nl/en/techniques/">
+<link rel="alternate" hreflang="de" href="https://vdlintelligence.nl/de/techniken/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../werkwijze.css">
+<style>:root { --foto: url("../img/achtergrond.webp"); }</style>
+</head><body><main class="kolom">
+<div class="kopregel"><a class="merk" href="../"><svg class="logo-tegel" viewBox="0 6 52 52" aria-hidden="true"><defs><linearGradient id="tB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f7a"/><stop offset="1" stop-color="#25aab4"/></linearGradient></defs><rect x="0" y="6" width="52" height="52" rx="12" fill="url(#tB2)"/><rect x="9.0" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="15.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="9.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="27.5" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="34.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="9.0" y="40.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="21.5" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/></svg><span><b>VDL</b><span>Intelligence</span></span></a>
+<nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><span class="nu" lang="nl" title="Nederlands" aria-current="page">NL</span><a href="../en/techniques/" hreflang="en" lang="en" title="English">EN</a><a href="../de/techniken/" hreflang="de" lang="de" title="Deutsch">DE</a></nav></div>
+<h1>Technieken</h1>
+<p class="intro">Alle technieken uit mijn eigen apps, met per techniek waar en hoe ik die gebruik.</p>
+<h3 id="g-apps">Apps en webapps</h3>
+<table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
+<tr id="t-python"><td>Python</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>De server van SpecsMapper en CanopyNote, en alle meet- en rekenscripts</td></tr>
+<tr id="t-android"><td>Android (Kotlin)</td><td><abbr title="MediRust">MR</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Twee apps in Jetpack Compose, met lokale database (Room), meldingen en een getraind model op de telefoon</td></tr>
+<tr id="t-flutter"><td>Flutter (Dart)</td><td><abbr title="EnergieVriend">EV</abbr></td><td>EnergieVriend als app in Google Play en EnergieVriend Pro als webapp, met één gedeelde rekenkern</td></tr>
+<tr id="t-testen"><td>Geautomatiseerd testen</td><td><abbr title="EnergieVriend">EV</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Ruim 1.100 unit- en widgettests in EnergieVriend, met vaste referentie-uitkomsten voor de rekenkern</td></tr>
+<tr id="t-billing"><td>In-app aankopen</td><td><abbr title="MediRust">MR</abbr>, <abbr title="EnergieVriend">EV</abbr></td><td>Eenmalige aankoop van de volledige versie in twee gepubliceerde apps</td></tr>
+<tr id="t-uitrollen"><td>Uitrollen: webapps en Google Play</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="MediRust">MR</abbr>, <abbr title="EnergieVriend">EV</abbr></td><td>Webapps op Fly.io en Cloudflare, met accounts en betalen via Mollie; apps in Google Play</td></tr>
+<tr id="t-data"><td>Grote datasets</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Open Food Facts: ruim 116.000 Nederlandse producten, gekoppeld en gecontroleerd op foute gegevens</td></tr>
+</tbody></table>
+<h3 id="g-ai">AI</h3>
+<table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
+<tr id="t-llm"><td>Generatieve AI (LLM&#x27;s, Claude API)</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Gegevens uit pdf&#x27;s en uit gesproken notities halen, live voor gebruikers</td></tr>
+<tr id="t-prompt"><td>Prompt engineering</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Prompts en antwoordschema&#x27;s per taak; elke nieuwe versie gaat eerst door de testset</td></tr>
+<tr id="t-json"><td>Gestructureerde uitvoer</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Het model antwoordt altijd in vaste velden, zodat de app de uitkomst kan controleren</td></tr>
+<tr id="t-rag"><td>RAG en vectorzoeken</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>De juiste ETIM-klasse vinden uit ruim 5.600; vergelijkbare producten vinden voor alternatieven</td></tr>
+<tr id="t-evaluatie"><td>Testsets en evaluatie</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>22 datasheets en 144 opnames met juiste antwoorden, per stap gemeten en vergeleken met de vorige run</td></tr>
+<tr id="t-modelkeuze"><td>Modelkeuze</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Opus, Sonnet en Haiku op dezelfde opgaven, gekozen op kwaliteit en kosten</td></tr>
+<tr id="t-monitoring"><td>Kwaliteit in productie</td><td><abbr title="CanopyNote">CN</abbr></td><td>Per week: welke velden gebruikers zelf verbeteren, vragen per boom, kosten en duur</td></tr>
+<tr id="t-agents"><td>Agents en agentic AI (LangGraph)</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Een agent gemeten tegen een vaste werkwijze; de vaste werkwijze bleek even goed en vijf keer goedkoper</td></tr>
+<tr id="t-ml"><td>Machine learning</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Twee eigen modellen (scikit-learn) op Open Food Facts: de productsoort bepalen en foute voedingswaarden opsporen; het eerste draait in de app</td></tr>
+<tr id="t-spraak"><td>Spraak naar tekst</td><td><abbr title="CanopyNote">CN</abbr></td><td>Twee spraakdiensten: de tweede controleert de stamdiameters van de eerste</td></tr>
+<tr id="t-beeld"><td>Beeld lezen</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Waarden van een foto van het etiket aflezen, op de telefoon en met Claude</td></tr>
+<tr id="t-kosten"><td>AI-kosten beheersen</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Proef vooraf, harde grens per run, batchverwerking tegen halve prijs</td></tr>
+<tr id="t-aiact"><td>AI-verordening</td><td><abbr title="SpecsMapper">SM</abbr></td><td>Artikel 50 over het markeren van AI-tekst nagelopen voor de tekstfunctie</td></tr>
+</tbody></table>
+<p class="intro" style="margin-top:.8rem">Hoe ik AI bouw en meet, met drie voorbeelden: <a href="../werkwijze/">Zo bouw ik AI in apps →</a></p>
+<p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, MR = MediRust, EV = EnergieVriend, VS = Voedingsscanner (werktitel)</p>
+<div class="afsluiting"><p>Een app of webapp laten ontwikkelen? Of een eigen idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
+<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
+<a class="terug" href="../">← Terug naar de startpagina</a>
+<footer>VDLIntelligence | KvK 66394597</footer>
+</main></body></html>

@@ -27,30 +27,23 @@
 <li><b>Meten in gebruik.</b> Ook na de lancering houdt de app bij hoe goed de AI werkt.</li>
 <li><b>Geen AI waar een vaste regel volstaat.</b> Een agent of taalmodel zet ik alleen in als de meting laat zien dat het iets oplevert.</li>
 </ul>
-<h2>Technieken en waar ik ze gebruik</h2>
-<h3 id="g-apps">Apps en webapps</h3>
+<h2>AI-technieken en waar ik ze gebruik</h2>
 <table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
-<tr id="t-python"><td>Python</td><td>SM, CN, VS</td><td>De server van SpecsMapper en CanopyNote, en alle meet- en rekenscripts</td></tr>
-<tr id="t-android"><td>Android (Kotlin)</td><td>VS</td><td>De app zelf, inclusief het getrainde model</td></tr>
-<tr id="t-uitrollen"><td>Webapps, accounts en betalen</td><td>SM, CN</td><td>Webapps op Fly.io en Cloudflare, met accounts en betalen via Mollie</td></tr>
-<tr id="t-data"><td>Grote datasets</td><td>VS</td><td>Open Food Facts: ruim 116.000 Nederlandse producten, gekoppeld en gecontroleerd op foute gegevens</td></tr>
+<tr id="t-llm"><td>Generatieve AI (LLM&#x27;s, Claude API)</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Gegevens uit pdf&#x27;s en uit gesproken notities halen, live voor gebruikers</td></tr>
+<tr id="t-prompt"><td>Prompt engineering</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Prompts en antwoordschema&#x27;s per taak; elke nieuwe versie gaat eerst door de testset</td></tr>
+<tr id="t-json"><td>Gestructureerde uitvoer</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Het model antwoordt altijd in vaste velden, zodat de app de uitkomst kan controleren</td></tr>
+<tr id="t-rag"><td>RAG en vectorzoeken</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>De juiste ETIM-klasse vinden uit ruim 5.600; vergelijkbare producten vinden voor alternatieven</td></tr>
+<tr id="t-evaluatie"><td>Testsets en evaluatie</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>22 datasheets en 144 opnames met juiste antwoorden, per stap gemeten en vergeleken met de vorige run</td></tr>
+<tr id="t-modelkeuze"><td>Modelkeuze</td><td><abbr title="SpecsMapper, CanopyNote, Voedingsscanner (werktitel)">Alle drie</abbr></td><td>Opus, Sonnet en Haiku op dezelfde opgaven, gekozen op kwaliteit en kosten</td></tr>
+<tr id="t-monitoring"><td>Kwaliteit in productie</td><td><abbr title="CanopyNote">CN</abbr></td><td>Per week: welke velden gebruikers zelf verbeteren, vragen per boom, kosten en duur</td></tr>
+<tr id="t-agents"><td>Agents en agentic AI (LangGraph)</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Een agent gemeten tegen een vaste werkwijze; de vaste werkwijze bleek even goed en vijf keer goedkoper</td></tr>
+<tr id="t-ml"><td>Machine learning</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Twee eigen modellen (scikit-learn) op Open Food Facts: de productsoort bepalen en foute voedingswaarden opsporen; het eerste draait in de app</td></tr>
+<tr id="t-spraak"><td>Spraak naar tekst</td><td><abbr title="CanopyNote">CN</abbr></td><td>Twee spraakdiensten: de tweede controleert de stamdiameters van de eerste</td></tr>
+<tr id="t-beeld"><td>Beeld lezen</td><td><abbr title="Voedingsscanner (werktitel)">VS</abbr></td><td>Waarden van een foto van het etiket aflezen, op de telefoon en met Claude</td></tr>
+<tr id="t-kosten"><td>AI-kosten beheersen</td><td><abbr title="SpecsMapper, CanopyNote, Voedingsscanner (werktitel)">Alle drie</abbr></td><td>Proef vooraf, harde grens per run, batchverwerking tegen halve prijs</td></tr>
+<tr id="t-aiact"><td>AI-verordening</td><td><abbr title="SpecsMapper">SM</abbr></td><td>Artikel 50 over het markeren van AI-tekst nagelopen voor de tekstfunctie</td></tr>
 </tbody></table>
-<h3 id="g-ai">AI</h3>
-<table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
-<tr id="t-llm"><td>Generatieve AI (LLM&#x27;s, Claude API)</td><td>SM, CN</td><td>Gegevens uit pdf&#x27;s en uit gesproken notities halen, live voor gebruikers</td></tr>
-<tr id="t-prompt"><td>Prompt engineering</td><td>SM, CN</td><td>Prompts en antwoordschema&#x27;s per taak; elke nieuwe versie gaat eerst door de testset</td></tr>
-<tr id="t-json"><td>Gestructureerde uitvoer</td><td>SM, VS</td><td>Het model antwoordt altijd in vaste velden, zodat de app de uitkomst kan controleren</td></tr>
-<tr id="t-rag"><td>RAG en vectorzoeken</td><td>SM, VS</td><td>De juiste ETIM-klasse vinden uit ruim 5.600; vergelijkbare producten vinden voor alternatieven</td></tr>
-<tr id="t-evaluatie"><td>Testsets en evaluatie</td><td>SM, CN</td><td>22 datasheets en 144 opnames met juiste antwoorden, per stap gemeten en vergeleken met de vorige run</td></tr>
-<tr id="t-modelkeuze"><td>Modelkeuze</td><td>Alle drie</td><td>Opus, Sonnet en Haiku op dezelfde opgaven, gekozen op kwaliteit en kosten</td></tr>
-<tr id="t-monitoring"><td>Kwaliteit in productie</td><td>CN</td><td>Per week: welke velden gebruikers zelf verbeteren, vragen per boom, kosten en duur</td></tr>
-<tr id="t-agents"><td>Agents en agentic AI (LangGraph)</td><td>VS</td><td>Een agent gemeten tegen een vaste werkwijze; de vaste werkwijze bleek even goed en vijf keer goedkoper</td></tr>
-<tr id="t-ml"><td>Machine learning</td><td>VS</td><td>Twee eigen modellen (scikit-learn) op Open Food Facts: de productsoort bepalen en foute voedingswaarden opsporen; het eerste draait in de app</td></tr>
-<tr id="t-spraak"><td>Spraak naar tekst</td><td>CN</td><td>Twee spraakdiensten: de tweede controleert de stamdiameters van de eerste</td></tr>
-<tr id="t-beeld"><td>Beeld lezen</td><td>VS</td><td>Waarden van een foto van het etiket aflezen, op de telefoon en met Claude</td></tr>
-<tr id="t-kosten"><td>AI-kosten beheersen</td><td>Alle drie</td><td>Proef vooraf, harde grens per run, batchverwerking tegen halve prijs</td></tr>
-<tr id="t-aiact"><td>AI-verordening</td><td>SM</td><td>Artikel 50 over het markeren van AI-tekst nagelopen voor de tekstfunctie</td></tr>
-</tbody></table>
+<p class="intro" style="margin-top:.8rem">Alle technieken, ook voor apps en webapps: <a href="../technieken/">Technieken →</a></p>
 <p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, VS = Voedingsscanner</p>
 <section class="app" id="specsmapper"><h2><a href="https://specsmapper.com/nl/">SpecsMapper</a>: datasheets omzetten naar ETIM</h2>
 <p><b>Het probleem.</b> Groothandels in de installatietechniek werken met productgegevens in de standaard ETIM. Bij veel leveranciers staan die gegevens alleen in pdf-datasheets.</p>

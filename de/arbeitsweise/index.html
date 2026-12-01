@@ -27,30 +27,23 @@
 <li><b>Im Betrieb messen.</b> Auch nach dem Start verfolgt die App, wie gut die KI arbeitet.</li>
 <li><b>Keine KI, wo eine feste Regel reicht.</b> Einen Agenten oder ein Sprachmodell setze ich nur ein, wenn die Messung zeigt, dass es etwas bringt.</li>
 </ul>
-<h2>Techniken und wo ich sie einsetze</h2>
-<h3 id="g-apps">Apps und Web-Apps</h3>
+<h2>KI-Techniken und wo ich sie einsetze</h2>
 <table class="tabel"><thead><tr><th>Technik</th><th>Wo</th><th>Wie</th></tr></thead><tbody>
-<tr id="t-python"><td>Python</td><td>SM, CN, LS</td><td>Die Server von SpecsMapper und CanopyNote sowie alle Mess- und Rechenskripte</td></tr>
-<tr id="t-android"><td>Android (Kotlin)</td><td>LS</td><td>Die App selbst, einschließlich des trainierten Modells</td></tr>
-<tr id="t-uitrollen"><td>Web-Apps, Konten und Zahlungen</td><td>SM, CN</td><td>Web-Apps auf Fly.io und Cloudflare, mit Konten und Zahlung über Mollie</td></tr>
-<tr id="t-data"><td>Große Datensätze</td><td>LS</td><td>Open Food Facts: mehr als 116.000 niederländische Produkte, verknüpft und auf fehlerhafte Daten geprüft</td></tr>
+<tr id="t-llm"><td>Generative KI (LLMs, Claude API)</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Daten aus PDFs und aus gesprochenen Notizen gewinnen, live für Nutzer</td></tr>
+<tr id="t-prompt"><td>Prompt Engineering</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Prompts und Antwortschemata pro Aufgabe; jede neue Version läuft zuerst durch das Testset</td></tr>
+<tr id="t-json"><td>Strukturierte Ausgabe</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="Lebensmittel-Scanner (Arbeitstitel)">LS</abbr></td><td>Das Modell antwortet immer in festen Feldern, damit die App das Ergebnis prüfen kann</td></tr>
+<tr id="t-rag"><td>RAG und Vektorsuche</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="Lebensmittel-Scanner (Arbeitstitel)">LS</abbr></td><td>Die richtige ETIM-Klasse unter mehr als 5.600 finden; ähnliche Produkte für Alternativen finden</td></tr>
+<tr id="t-evaluatie"><td>Testsets und Evaluierung</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>22 Datenblätter und 144 Aufnahmen mit richtigen Antworten, pro Schritt gemessen und mit dem vorigen Lauf verglichen</td></tr>
+<tr id="t-modelkeuze"><td>Modellwahl</td><td><abbr title="SpecsMapper, CanopyNote, Lebensmittel-Scanner (Arbeitstitel)">Alle drei</abbr></td><td>Opus, Sonnet und Haiku mit denselben Aufgaben, gewählt nach Qualität und Kosten</td></tr>
+<tr id="t-monitoring"><td>Qualität im Betrieb</td><td><abbr title="CanopyNote">CN</abbr></td><td>Pro Woche: welche Felder Nutzer selbst korrigieren, Rückfragen pro Baum, Kosten und Dauer</td></tr>
+<tr id="t-agents"><td>Agenten und agentische KI (LangGraph)</td><td><abbr title="Lebensmittel-Scanner (Arbeitstitel)">LS</abbr></td><td>Ein Agent im Vergleich mit einem festen Ablauf; der feste Ablauf war ebenso gut und fünfmal günstiger</td></tr>
+<tr id="t-ml"><td>Machine Learning</td><td><abbr title="Lebensmittel-Scanner (Arbeitstitel)">LS</abbr></td><td>Zwei eigene Modelle (scikit-learn) mit Open Food Facts: die Produktart bestimmen und falsche Nährwerte aufspüren; das erste läuft in der App</td></tr>
+<tr id="t-spraak"><td>Sprache zu Text</td><td><abbr title="CanopyNote">CN</abbr></td><td>Zwei Sprachdienste: Der zweite prüft die Stammdurchmesser des ersten</td></tr>
+<tr id="t-beeld"><td>Bilder lesen</td><td><abbr title="Lebensmittel-Scanner (Arbeitstitel)">LS</abbr></td><td>Werte von einem Foto des Etiketts ablesen, auf dem Smartphone und mit Claude</td></tr>
+<tr id="t-kosten"><td>KI-Kosten steuern</td><td><abbr title="SpecsMapper, CanopyNote, Lebensmittel-Scanner (Arbeitstitel)">Alle drei</abbr></td><td>Probelauf vorab, feste Obergrenze pro Lauf, Stapelverarbeitung zum halben Preis</td></tr>
+<tr id="t-aiact"><td>KI-Verordnung</td><td><abbr title="SpecsMapper">SM</abbr></td><td>Artikel 50 zur Kennzeichnung von KI-Texten für die Textfunktion geprüft</td></tr>
 </tbody></table>
-<h3 id="g-ai">KI</h3>
-<table class="tabel"><thead><tr><th>Technik</th><th>Wo</th><th>Wie</th></tr></thead><tbody>
-<tr id="t-llm"><td>Generative KI (LLMs, Claude API)</td><td>SM, CN</td><td>Daten aus PDFs und aus gesprochenen Notizen gewinnen, live für Nutzer</td></tr>
-<tr id="t-prompt"><td>Prompt Engineering</td><td>SM, CN</td><td>Prompts und Antwortschemata pro Aufgabe; jede neue Version läuft zuerst durch das Testset</td></tr>
-<tr id="t-json"><td>Strukturierte Ausgabe</td><td>SM, LS</td><td>Das Modell antwortet immer in festen Feldern, damit die App das Ergebnis prüfen kann</td></tr>
-<tr id="t-rag"><td>RAG und Vektorsuche</td><td>SM, LS</td><td>Die richtige ETIM-Klasse unter mehr als 5.600 finden; ähnliche Produkte für Alternativen finden</td></tr>
-<tr id="t-evaluatie"><td>Testsets und Evaluierung</td><td>SM, CN</td><td>22 Datenblätter und 144 Aufnahmen mit richtigen Antworten, pro Schritt gemessen und mit dem vorigen Lauf verglichen</td></tr>
-<tr id="t-modelkeuze"><td>Modellwahl</td><td>Alle drei</td><td>Opus, Sonnet und Haiku mit denselben Aufgaben, gewählt nach Qualität und Kosten</td></tr>
-<tr id="t-monitoring"><td>Qualität im Betrieb</td><td>CN</td><td>Pro Woche: welche Felder Nutzer selbst korrigieren, Rückfragen pro Baum, Kosten und Dauer</td></tr>
-<tr id="t-agents"><td>Agenten und agentische KI (LangGraph)</td><td>LS</td><td>Ein Agent im Vergleich mit einem festen Ablauf; der feste Ablauf war ebenso gut und fünfmal günstiger</td></tr>
-<tr id="t-ml"><td>Machine Learning</td><td>LS</td><td>Zwei eigene Modelle (scikit-learn) mit Open Food Facts: die Produktart bestimmen und falsche Nährwerte aufspüren; das erste läuft in der App</td></tr>
-<tr id="t-spraak"><td>Sprache zu Text</td><td>CN</td><td>Zwei Sprachdienste: Der zweite prüft die Stammdurchmesser des ersten</td></tr>
-<tr id="t-beeld"><td>Bilder lesen</td><td>LS</td><td>Werte von einem Foto des Etiketts ablesen, auf dem Smartphone und mit Claude</td></tr>
-<tr id="t-kosten"><td>KI-Kosten steuern</td><td>Alle drei</td><td>Probelauf vorab, feste Obergrenze pro Lauf, Stapelverarbeitung zum halben Preis</td></tr>
-<tr id="t-aiact"><td>KI-Verordnung</td><td>SM</td><td>Artikel 50 zur Kennzeichnung von KI-Texten für die Textfunktion geprüft</td></tr>
-</tbody></table>
+<p class="intro" style="margin-top:.8rem">Alle Techniken, auch für Apps und Web-Apps: <a href="../../de/techniken/">Techniken →</a></p>
 <p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, LS = Lebensmittel-Scanner</p>
 <section class="app" id="specsmapper"><h2><a href="https://specsmapper.com/de/">SpecsMapper</a>: Datenblätter in ETIM umwandeln</h2>
 <p><b>Das Problem.</b> Großhändler in der Installationstechnik arbeiten mit Produktdaten im Standard ETIM. Bei vielen Lieferanten stehen diese Daten nur in PDF-Datenblättern.</p>

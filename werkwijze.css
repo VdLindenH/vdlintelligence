@@ -55,3 +55,4 @@ a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-ra
   .tabel tr { padding:.6rem 0; border-bottom:1px solid var(--lijn); }
   .tabel td { border:0; padding:.05rem 0; }
 }
+abbr[title] { text-decoration:underline dotted; text-underline-offset:2px; cursor:help; }

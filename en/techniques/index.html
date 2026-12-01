@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techniques | VDLIntelligence</title>
+<meta name="description" content="The techniques I use in my apps and web apps, from Android and Flutter to language models, RAG and machine learning.">
+<link rel="canonical" href="https://vdlintelligence.nl/en/techniques/">
+<link rel="alternate" hreflang="nl" href="https://vdlintelligence.nl/technieken/">
+<link rel="alternate" hreflang="en" href="https://vdlintelligence.nl/en/techniques/">
+<link rel="alternate" hreflang="de" href="https://vdlintelligence.nl/de/techniken/">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../werkwijze.css">
+<style>:root { --foto: url("../../img/achtergrond.webp"); }</style>
+</head><body><main class="kolom">
+<div class="kopregel"><a class="merk" href="../../en/"><svg class="logo-tegel" viewBox="0 6 52 52" aria-hidden="true"><defs><linearGradient id="tB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f7a"/><stop offset="1" stop-color="#25aab4"/></linearGradient></defs><rect x="0" y="6" width="52" height="52" rx="12" fill="url(#tB2)"/><rect x="9.0" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="15.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="9.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="27.5" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="34.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="9.0" y="40.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="21.5" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/></svg><span><b>VDL</b><span>Intelligence</span></span></a>
+<nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><a href="../../technieken/" hreflang="nl" lang="nl" title="Nederlands">NL</a><span class="nu" lang="en" title="English" aria-current="page">EN</span><a href="../../de/techniken/" hreflang="de" lang="de" title="Deutsch">DE</a></nav></div>
+<h1>Techniques</h1>
+<p class="intro">All techniques from my own apps, with where and how I use each one.</p>
+<h3 id="g-apps">Apps and web apps</h3>
+<table class="tabel"><thead><tr><th>Technique</th><th>Where</th><th>How</th></tr></thead><tbody>
+<tr id="t-python"><td>Python</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>The servers of SpecsMapper and CanopyNote, and all measurement and data scripts</td></tr>
+<tr id="t-android"><td>Android (Kotlin)</td><td><abbr title="MediRust">MR</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>Two apps in Jetpack Compose, with a local database (Room), notifications and a trained model on the phone</td></tr>
+<tr id="t-flutter"><td>Flutter (Dart)</td><td><abbr title="EnergieVriend">EV</abbr></td><td>EnergieVriend as an app on Google Play and EnergieVriend Pro as a web app, with one shared calculation core</td></tr>
+<tr id="t-testen"><td>Automated testing</td><td><abbr title="EnergieVriend">EV</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>More than 1,100 unit and widget tests in EnergieVriend, with fixed reference results for the calculation core</td></tr>
+<tr id="t-billing"><td>In-app purchases</td><td><abbr title="MediRust">MR</abbr>, <abbr title="EnergieVriend">EV</abbr></td><td>One-time purchase of the full version in two published apps</td></tr>
+<tr id="t-uitrollen"><td>Deployment: web apps and Google Play</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="MediRust">MR</abbr>, <abbr title="EnergieVriend">EV</abbr></td><td>Web apps on Fly.io and Cloudflare, with accounts and payments via Mollie; apps on Google Play</td></tr>
+<tr id="t-data"><td>Large datasets</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>Open Food Facts: more than 116,000 Dutch products, linked and checked for faulty data</td></tr>
+</tbody></table>
+<h3 id="g-ai">AI</h3>
+<table class="tabel"><thead><tr><th>Technique</th><th>Where</th><th>How</th></tr></thead><tbody>
+<tr id="t-llm"><td>Generative AI (LLMs, Claude API)</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Extracting data from PDFs and from spoken notes, live for users</td></tr>
+<tr id="t-prompt"><td>Prompt engineering</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Prompts and answer schemas per task; every new version runs through the test set first</td></tr>
+<tr id="t-json"><td>Structured output</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>The model always answers in fixed fields, so the app can check the result</td></tr>
+<tr id="t-rag"><td>RAG and vector search</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>Finding the right ETIM class among more than 5,600; finding similar products for alternatives</td></tr>
+<tr id="t-evaluatie"><td>Test sets and evaluation</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>22 datasheets and 144 recordings with correct answers, measured per step and compared with the previous run</td></tr>
+<tr id="t-modelkeuze"><td>Model choice</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>Opus, Sonnet and Haiku on the same tasks, chosen on quality and cost</td></tr>
+<tr id="t-monitoring"><td>Quality in production</td><td><abbr title="CanopyNote">CN</abbr></td><td>Per week: which fields users correct themselves, questions per tree, cost and duration</td></tr>
+<tr id="t-agents"><td>Agents and agentic AI (LangGraph)</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>An agent measured against a fixed workflow; the fixed workflow proved just as good and five times cheaper</td></tr>
+<tr id="t-ml"><td>Machine learning</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>Two models of my own (scikit-learn) on Open Food Facts: determining the product type and detecting wrong nutrition values; the first runs in the app</td></tr>
+<tr id="t-spraak"><td>Speech to text</td><td><abbr title="CanopyNote">CN</abbr></td><td>Two speech services: the second checks the stem diameters of the first</td></tr>
+<tr id="t-beeld"><td>Reading images</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>Reading values from a photo of the label, on the phone and with Claude</td></tr>
+<tr id="t-kosten"><td>Controlling AI costs</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>Trial first, hard limit per run, batch processing at half price</td></tr>
+<tr id="t-aiact"><td>EU AI Act</td><td><abbr title="SpecsMapper">SM</abbr></td><td>Article 50 on marking AI-generated text checked for the text feature</td></tr>
+</tbody></table>
+<p class="intro" style="margin-top:.8rem">How I build and measure AI, with three examples: <a href="../../en/approach/">How I build AI into apps →</a></p>
+<p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, MR = MediRust, EV = EnergieVriend, FS = food scanner (working title)</p>
+<div class="afsluiting"><p>Looking to have an app or web app developed? Or bring your own idea to life?<br>Get in touch to discuss the possibilities.</p>
+<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
+<a class="terug" href="../../en/">← Back to the home page</a>
+<footer>VDLIntelligence, the Netherlands | Chamber of Commerce 66394597</footer>
+</main></body></html>

@@ -27,30 +27,23 @@
 <li><b>Measuring in use.</b> After launch, the app keeps track of how well the AI performs.</li>
 <li><b>No AI where a fixed rule will do.</b> I only use an agent or language model when measurement shows it adds something.</li>
 </ul>
-<h2>Techniques and where I use them</h2>
-<h3 id="g-apps">Apps and web apps</h3>
+<h2>AI techniques and where I use them</h2>
 <table class="tabel"><thead><tr><th>Technique</th><th>Where</th><th>How</th></tr></thead><tbody>
-<tr id="t-python"><td>Python</td><td>SM, CN, FS</td><td>The servers of SpecsMapper and CanopyNote, and all measurement and data scripts</td></tr>
-<tr id="t-android"><td>Android (Kotlin)</td><td>FS</td><td>The app itself, including the trained model</td></tr>
-<tr id="t-uitrollen"><td>Web apps, accounts and payments</td><td>SM, CN</td><td>Web apps on Fly.io and Cloudflare, with accounts and payments via Mollie</td></tr>
-<tr id="t-data"><td>Large datasets</td><td>FS</td><td>Open Food Facts: more than 116,000 Dutch products, linked and checked for faulty data</td></tr>
+<tr id="t-llm"><td>Generative AI (LLMs, Claude API)</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Extracting data from PDFs and from spoken notes, live for users</td></tr>
+<tr id="t-prompt"><td>Prompt engineering</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>Prompts and answer schemas per task; every new version runs through the test set first</td></tr>
+<tr id="t-json"><td>Structured output</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>The model always answers in fixed fields, so the app can check the result</td></tr>
+<tr id="t-rag"><td>RAG and vector search</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="food scanner (working title)">FS</abbr></td><td>Finding the right ETIM class among more than 5,600; finding similar products for alternatives</td></tr>
+<tr id="t-evaluatie"><td>Test sets and evaluation</td><td><abbr title="SpecsMapper">SM</abbr>, <abbr title="CanopyNote">CN</abbr></td><td>22 datasheets and 144 recordings with correct answers, measured per step and compared with the previous run</td></tr>
+<tr id="t-modelkeuze"><td>Model choice</td><td><abbr title="SpecsMapper, CanopyNote, food scanner (working title)">All three</abbr></td><td>Opus, Sonnet and Haiku on the same tasks, chosen on quality and cost</td></tr>
+<tr id="t-monitoring"><td>Quality in production</td><td><abbr title="CanopyNote">CN</abbr></td><td>Per week: which fields users correct themselves, questions per tree, cost and duration</td></tr>
+<tr id="t-agents"><td>Agents and agentic AI (LangGraph)</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>An agent measured against a fixed workflow; the fixed workflow proved just as good and five times cheaper</td></tr>
+<tr id="t-ml"><td>Machine learning</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>Two models of my own (scikit-learn) on Open Food Facts: determining the product type and detecting wrong nutrition values; the first runs in the app</td></tr>
+<tr id="t-spraak"><td>Speech to text</td><td><abbr title="CanopyNote">CN</abbr></td><td>Two speech services: the second checks the stem diameters of the first</td></tr>
+<tr id="t-beeld"><td>Reading images</td><td><abbr title="food scanner (working title)">FS</abbr></td><td>Reading values from a photo of the label, on the phone and with Claude</td></tr>
+<tr id="t-kosten"><td>Controlling AI costs</td><td><abbr title="SpecsMapper, CanopyNote, food scanner (working title)">All three</abbr></td><td>Trial first, hard limit per run, batch processing at half price</td></tr>
+<tr id="t-aiact"><td>EU AI Act</td><td><abbr title="SpecsMapper">SM</abbr></td><td>Article 50 on marking AI-generated text checked for the text feature</td></tr>
 </tbody></table>
-<h3 id="g-ai">AI</h3>
-<table class="tabel"><thead><tr><th>Technique</th><th>Where</th><th>How</th></tr></thead><tbody>
-<tr id="t-llm"><td>Generative AI (LLMs, Claude API)</td><td>SM, CN</td><td>Extracting data from PDFs and from spoken notes, live for users</td></tr>
-<tr id="t-prompt"><td>Prompt engineering</td><td>SM, CN</td><td>Prompts and answer schemas per task; every new version runs through the test set first</td></tr>
-<tr id="t-json"><td>Structured output</td><td>SM, FS</td><td>The model always answers in fixed fields, so the app can check the result</td></tr>
-<tr id="t-rag"><td>RAG and vector search</td><td>SM, FS</td><td>Finding the right ETIM class among more than 5,600; finding similar products for alternatives</td></tr>
-<tr id="t-evaluatie"><td>Test sets and evaluation</td><td>SM, CN</td><td>22 datasheets and 144 recordings with correct answers, measured per step and compared with the previous run</td></tr>
-<tr id="t-modelkeuze"><td>Model choice</td><td>All three</td><td>Opus, Sonnet and Haiku on the same tasks, chosen on quality and cost</td></tr>
-<tr id="t-monitoring"><td>Quality in production</td><td>CN</td><td>Per week: which fields users correct themselves, questions per tree, cost and duration</td></tr>
-<tr id="t-agents"><td>Agents and agentic AI (LangGraph)</td><td>FS</td><td>An agent measured against a fixed workflow; the fixed workflow proved just as good and five times cheaper</td></tr>
-<tr id="t-ml"><td>Machine learning</td><td>FS</td><td>Two models of my own (scikit-learn) on Open Food Facts: determining the product type and detecting wrong nutrition values; the first runs in the app</td></tr>
-<tr id="t-spraak"><td>Speech to text</td><td>CN</td><td>Two speech services: the second checks the stem diameters of the first</td></tr>
-<tr id="t-beeld"><td>Reading images</td><td>FS</td><td>Reading values from a photo of the label, on the phone and with Claude</td></tr>
-<tr id="t-kosten"><td>Controlling AI costs</td><td>All three</td><td>Trial first, hard limit per run, batch processing at half price</td></tr>
-<tr id="t-aiact"><td>EU AI Act</td><td>SM</td><td>Article 50 on marking AI-generated text checked for the text feature</td></tr>
-</tbody></table>
+<p class="intro" style="margin-top:.8rem">All techniques, including apps and web apps: <a href="../../en/techniques/">Techniques →</a></p>
 <p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, FS = food scanner</p>
 <section class="app" id="specsmapper"><h2><a href="https://specsmapper.com/en/">SpecsMapper</a>: converting datasheets to ETIM</h2>
 <p><b>The problem.</b> Wholesalers in the installation sector work with product data in the ETIM standard. Many suppliers only have that data in PDF datasheets.</p>
