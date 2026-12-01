@@ -38,13 +38,14 @@
 <h3 id="g-ai">AI</h3>
 <table class="tabel"><thead><tr><th>Technique</th><th>Where</th><th>How</th></tr></thead><tbody>
 <tr id="t-llm"><td>Generative AI (LLMs, Claude API)</td><td>SM, CN</td><td>Extracting data from PDFs and from spoken notes, live for users</td></tr>
+<tr id="t-prompt"><td>Prompt engineering</td><td>SM, CN</td><td>Prompts and answer schemas per task; every new version runs through the test set first</td></tr>
 <tr id="t-json"><td>Structured output</td><td>SM, FS</td><td>The model always answers in fixed fields, so the app can check the result</td></tr>
 <tr id="t-rag"><td>RAG and vector search</td><td>SM, FS</td><td>Finding the right ETIM class among more than 5,600; finding similar products for alternatives</td></tr>
 <tr id="t-evaluatie"><td>Test sets and evaluation</td><td>SM, CN</td><td>22 datasheets and 144 recordings with correct answers, measured per step and compared with the previous run</td></tr>
 <tr id="t-modelkeuze"><td>Model choice</td><td>All three</td><td>Opus, Sonnet and Haiku on the same tasks, chosen on quality and cost</td></tr>
 <tr id="t-monitoring"><td>Quality in production</td><td>CN</td><td>Per week: which fields users correct themselves, questions per tree, cost and duration</td></tr>
 <tr id="t-agents"><td>Agents and agentic AI (LangGraph)</td><td>FS</td><td>An agent measured against a fixed workflow; the fixed workflow proved just as good and five times cheaper</td></tr>
-<tr id="t-ml"><td>Training own models</td><td>FS</td><td>A classification model (scikit-learn) on 21,000 products, ported to the app on the phone</td></tr>
+<tr id="t-ml"><td>Machine learning</td><td>FS</td><td>Two models of my own (scikit-learn) on Open Food Facts: determining the product type and detecting wrong nutrition values; the first runs in the app</td></tr>
 <tr id="t-spraak"><td>Speech to text</td><td>CN</td><td>Two speech services: the second checks the stem diameters of the first</td></tr>
 <tr id="t-beeld"><td>Reading images</td><td>FS</td><td>Reading values from a photo of the label, on the phone and with Claude</td></tr>
 <tr id="t-kosten"><td>Controlling AI costs</td><td>All three</td><td>Trial first, hard limit per run, batch processing at half price</td></tr>
@@ -56,19 +57,21 @@
 <p><b>The approach.</b> Claude reads the PDF and fills in the ETIM features, with the page and a verbatim quote for each value. The app checks that the quote really appears in the PDF. To find the right product class, a small vector model on the server first selects the 60 best matching classes out of ETIM&#x27;s more than 5,600. Claude chooses from those. If the model is unsure, it gets the full list after all.</p>
 <p><b>The model choice.</b> On 11 datasheets, Opus read 110 of 110 fields correctly, Sonnet and Haiku 108. Haiku proved too weak for choosing the class. The app uses Opus.</p>
 <p><b>How I measure.</b> A fixed test set of 22 datasheets with correct answers. Class 16 of 16 correct, features 152 of 162 correct, no invented quotes. On 9 datasheets outside its own segment, the app chose the right class 9 times. The fallback with the full list was needed once in 25 datasheets.</p>
-<p><b>What I deliberately did not do.</b> I tested four other search models and a combination with plain keyword search. None did measurably better, so the small model stayed.</p>
+<p><b>What I deliberately did not do.</b> I tested four other search models and a combination with plain keyword search. None did measurably better, so the small model stayed. Cheaper models for simple steps would save only 9 to 17%, with a risk of wrong codes.</p>
 </section>
 <section class="app" id="canopynote"><h2><a href="https://canopynote.com">CanopyNote</a>: from spoken note to tree report</h2>
 <p><b>The problem.</b> A tree consultant walks past dozens of trees, notes species, stem diameter, condition and advice for each one, and then works it up into a report.</p>
 <p><b>The approach.</b> The consultant records per tree what can be seen. A speech service turns it into text. Claude turns that text into fields. A second speech service checks the stem diameters. If the app is unsure, it asks. That way a doubtful case never slips into the report unnoticed.</p>
 <p><b>The model choice.</b> On transcribed test notes, Haiku, Sonnet and Opus filled in 90.9%, 92.5% and 93.0% of the fields correctly for the British notes. Opus cost twice as much as Sonnet for half a percentage point more. The app uses Sonnet.</p>
 <p><b>How I measure.</b> A fixed test set of 144 recordings: twelve notes, four voices per country, recorded in quiet, wind and storm. Result: 96.3% of 722 fields correct and 1 field silently wrong. The second speech service caught 11 of the 11 misheard diameters. Cost about 21 US cents per site of 40 trees (processed as a batch). In use, the app tracks each week which fields consultants correct themselves. That shows how well the AI performs, without a separate check afterwards.</p>
+<p><b>Cheaper without extra errors.</b> A cheap model first, with Sonnet as a fallback, cost about 60% less. But in wind and storm, misheard text sometimes slipped into the report unnoticed. So I chose prompt caching instead: the same answers for a third to half the cost.</p>
 <p><b>What I deliberately did not do.</b> A long list of technical terms for the speech service brought nothing. Neither did the per-word confidence of the speech service: 7 of the 8 wrong diameters had high confidence. Both were removed.</p>
 </section>
 <section class="app" id="voedingsscanner"><h2>Food scanner: the healthiness of a product, with open rules <span class="klein">(working title, in development, Dutch)</span></h2>
 <p><b>The problem.</b> A health score for a product is only useful if you can see how it was reached.</p>
 <p><b>The approach.</b> The verdict comes from fixed rules and official sources. AI searches and reads, but does not judge. Where a Nutri-Score is missing, a small model decides from the product name which table the app calculates with. I trained that model myself on more than 21,000 products. It runs on the phone and is 0.8 MB. In a test it chose correctly in 92% of cases. The fixed word rule it replaced reached 83%.</p>
 <p><b>Agent or fixed step?</b> To find missing nutrition values, I compared an agent with a fixed workflow on 35 products. The agent chooses its own sources and judges them. The fixed workflow has a photo of the label read and otherwise follows fixed rules. Result: the fixed workflow got all values right 20 times with 2 errors, for 21 US cents. The agent got everything right 19 times with 1 error, for 1.05 dollars. Here, an agent is an expensive detour.</p>
+<p><b>Finding errors in the database.</b> A second model of my own predicts each nutrition value from the name and the other values. This way the app found 434 products with probably wrong values, such as 23.6 grams of salt in roast beef.</p>
 <p><b>How I measure.</b> I also check the correct answers. For 5 products the AI read different values than the database listed. The photos showed the AI was right: the database belonged to a different version of the label.</p>
 </section>
 <div class="afsluiting"><p>Looking to have an app or web app developed? Or bring your own idea to life?<br>Get in touch to discuss the possibilities.</p>

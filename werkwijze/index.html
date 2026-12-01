@@ -38,13 +38,14 @@
 <h3 id="g-ai">AI</h3>
 <table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
 <tr id="t-llm"><td>Generatieve AI (LLM&#x27;s, Claude API)</td><td>SM, CN</td><td>Gegevens uit pdf&#x27;s en uit gesproken notities halen, live voor gebruikers</td></tr>
+<tr id="t-prompt"><td>Prompt engineering</td><td>SM, CN</td><td>Prompts en antwoordschema&#x27;s per taak; elke nieuwe versie gaat eerst door de testset</td></tr>
 <tr id="t-json"><td>Gestructureerde uitvoer</td><td>SM, VS</td><td>Het model antwoordt altijd in vaste velden, zodat de app de uitkomst kan controleren</td></tr>
 <tr id="t-rag"><td>RAG en vectorzoeken</td><td>SM, VS</td><td>De juiste ETIM-klasse vinden uit ruim 5.600; vergelijkbare producten vinden voor alternatieven</td></tr>
 <tr id="t-evaluatie"><td>Testsets en evaluatie</td><td>SM, CN</td><td>22 datasheets en 144 opnames met juiste antwoorden, per stap gemeten en vergeleken met de vorige run</td></tr>
 <tr id="t-modelkeuze"><td>Modelkeuze</td><td>Alle drie</td><td>Opus, Sonnet en Haiku op dezelfde opgaven, gekozen op kwaliteit en kosten</td></tr>
 <tr id="t-monitoring"><td>Kwaliteit in productie</td><td>CN</td><td>Per week: welke velden gebruikers zelf verbeteren, vragen per boom, kosten en duur</td></tr>
 <tr id="t-agents"><td>Agents en agentic AI (LangGraph)</td><td>VS</td><td>Een agent gemeten tegen een vaste werkwijze; de vaste werkwijze bleek even goed en vijf keer goedkoper</td></tr>
-<tr id="t-ml"><td>Eigen modellen trainen</td><td>VS</td><td>Een classificatiemodel (scikit-learn) op 21.000 producten, overgezet naar de app op de telefoon</td></tr>
+<tr id="t-ml"><td>Machine learning</td><td>VS</td><td>Twee eigen modellen (scikit-learn) op Open Food Facts: de productsoort bepalen en foute voedingswaarden opsporen; het eerste draait in de app</td></tr>
 <tr id="t-spraak"><td>Spraak naar tekst</td><td>CN</td><td>Twee spraakdiensten: de tweede controleert de stamdiameters van de eerste</td></tr>
 <tr id="t-beeld"><td>Beeld lezen</td><td>VS</td><td>Waarden van een foto van het etiket aflezen, op de telefoon en met Claude</td></tr>
 <tr id="t-kosten"><td>AI-kosten beheersen</td><td>Alle drie</td><td>Proef vooraf, harde grens per run, batchverwerking tegen halve prijs</td></tr>
@@ -56,19 +57,21 @@
 <p><b>De aanpak.</b> Claude leest de pdf en vult de ETIM-kenmerken in, met bij elke waarde de pagina en een letterlijk citaat. De app controleert of dat citaat echt in de pdf staat. Voor de juiste productklasse zoekt een klein vectormodel op de server eerst de 60 best passende klassen uit de ruim 5.600 van ETIM. Claude kiest daaruit. Twijfelt het model, dan krijgt het alsnog de volledige lijst.</p>
 <p><b>De modelkeuze.</b> Op 11 datasheets las Opus 110 van 110 velden goed, Sonnet en Haiku 108. Voor het kiezen van de klasse bleek Haiku te zwak. De app werkt met Opus.</p>
 <p><b>Hoe ik meet.</b> Een vaste testset van 22 datasheets met juiste antwoorden. Klasse 16 van 16 goed, kenmerken 152 van 162 goed, geen verzonnen citaat. Op 9 datasheets buiten het eigen segment koos de app 9 keer de goede klasse. Het vangnet met de volledige lijst was op 25 datasheets 1 keer nodig.</p>
-<p><b>Wat ik bewust niet deed.</b> Ik testte vier andere zoekmodellen en een combinatie met gewoon woordzoeken. Geen ervan deed het meetbaar beter, dus het kleine model bleef.</p>
+<p><b>Wat ik bewust niet deed.</b> Ik testte vier andere zoekmodellen en een combinatie met gewoon woordzoeken. Geen ervan deed het meetbaar beter, dus het kleine model bleef. Goedkopere modellen voor eenvoudige stappen bespaarden maar 9 tot 17%, met kans op foute codes.</p>
 </section>
 <section class="app" id="canopynote"><h2><a href="https://canopynote.com">CanopyNote</a>: van ingesproken notitie naar boomrapport</h2>
 <p><b>Het probleem.</b> Een boomadviseur loopt langs tientallen bomen, noteert per boom soort, stamdiameter, conditie en advies, en werkt dat daarna uit tot een rapport.</p>
 <p><b>De aanpak.</b> De adviseur spreekt per boom in wat er te zien is. Een spraakdienst maakt er tekst van. Claude zet die tekst om naar velden. Een tweede spraakdienst controleert de stamdiameters. Twijfelt de app, dan vraagt hij het na. Zo komt een twijfelgeval niet ongemerkt in het rapport.</p>
 <p><b>De modelkeuze.</b> Op uitgeschreven testnotities vulden Haiku, Sonnet en Opus bij de Britse notities 90,9%, 92,5% en 93,0% van de velden goed in. Opus was twee keer zo duur als Sonnet voor een half procentpunt meer. De app werkt met Sonnet.</p>
 <p><b>Hoe ik meet.</b> Een vaste testset van 144 opnames: twaalf notities, vier stemmen per land, opgenomen in stilte, wind en storm. Uitkomst: 96,3% van de 722 velden goed en 1 veld stil fout. De tweede spraakdienst ving 11 van de 11 verkeerd verstane diameters. Kosten ongeveer 21 dollarcent per terrein van 40 bomen (verwerkt als batch). In gebruik houdt de app per week bij welke velden adviseurs zelf verbeteren. Zo zie ik hoe goed de AI werkt, zonder aparte controle achteraf.</p>
+<p><b>Goedkoper zonder extra fouten.</b> Een goedkoop model eerst, met Sonnet als vangnet, kostte ongeveer 60% minder. Maar bij wind en storm kwam soms verkeerd verstane tekst ongemerkt in het rapport. Daarom koos ik prompt caching: dezelfde antwoorden voor een derde tot de helft van de kosten.</p>
 <p><b>Wat ik bewust niet deed.</b> Een lange lijst met vaktermen voor de spraakdienst leverde niets op. De zekerheid per woord van de spraakdienst ook niet: 7 van de 8 verkeerde diameters hadden een hoge zekerheid. Beide gingen eruit.</p>
 </section>
 <section class="app" id="voedingsscanner"><h2>Voedingsscanner: gezondheid van een product, met open regels <span class="klein">(werktitel, in ontwikkeling)</span></h2>
 <p><b>Het probleem.</b> Een gezondheidscijfer voor een product is pas bruikbaar als je kan zien hoe het tot stand komt.</p>
 <p><b>De aanpak.</b> Het oordeel komt uit vaste regels en officiële bronnen. AI zoekt en leest, maar oordeelt niet. Waar een Nutri-Score ontbreekt, bepaalt een klein rekenmodel uit de productnaam met welke tabel de app rekent. Dat model heb ik zelf getraind op ruim 21.000 producten. Het draait op de telefoon en is 0,8 MB groot. In een test koos het in 92% van de gevallen goed. De vaste woordregel die het verving haalde 83%.</p>
 <p><b>Agent of vaste stap?</b> Voor het zoeken naar ontbrekende voedingswaarden vergeleek ik een agent met een vaste werkwijze op 35 producten. De agent kiest zelf zijn bronnen en beoordeelt ze. De vaste werkwijze laat een foto van het etiket lezen en volgt verder vaste regels. Resultaat: de vaste werkwijze had 20 keer alle waarden goed en 2 fouten voor 21 dollarcent. De agent had 19 keer alles goed en 1 fout voor 1,05 dollar. Hier is een agent dus een dure omweg.</p>
+<p><b>Fouten in de databank vinden.</b> Een tweede eigen model voorspelt elke voedingswaarde uit de naam en de andere waarden. Zo vond de app 434 producten met waarschijnlijk foute waarden, zoals 23,6 gram zout in rosbief.</p>
 <p><b>Hoe ik meet.</b> Ook de juiste antwoorden kijk ik na. Bij 5 producten las de AI andere waarden dan de databank noemde. Op de foto&#x27;s bleek de AI gelijk te hebben: de databank hoorde bij een andere versie van het etiket.</p>
 </section>
 <div class="afsluiting"><p>Een app of webapp laten ontwikkelen? Of een eigen idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
