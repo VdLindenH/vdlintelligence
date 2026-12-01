@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zo bouw ik AI in apps | VDLIntelligence</title>
+<meta name="description" content="Hoe ik AI in apps bouw en meet: testsets, modelkeuze, RAG, eigen modellen en agents, met cijfers uit SpecsMapper, CanopyNote en de Voedingsscanner.">
+<link rel="canonical" href="https://vdlintelligence.nl/werkwijze/">
+<link rel="alternate" hreflang="nl" href="https://vdlintelligence.nl/werkwijze/">
+<link rel="alternate" hreflang="en" href="https://vdlintelligence.nl/en/approach/">
+<link rel="alternate" hreflang="de" href="https://vdlintelligence.nl/de/arbeitsweise/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../werkwijze.css">
+<style>:root { --foto: url("../img/achtergrond.webp"); }</style>
+</head><body><main class="kolom">
+<div class="kopregel"><a class="merk" href="../"><svg class="logo-tegel" viewBox="0 6 52 52" aria-hidden="true"><defs><linearGradient id="tB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f7a"/><stop offset="1" stop-color="#25aab4"/></linearGradient></defs><rect x="0" y="6" width="52" height="52" rx="12" fill="url(#tB2)"/><rect x="9.0" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="15.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="9.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="27.5" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="34.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="9.0" y="40.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="21.5" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/></svg><span><b>VDL</b><span>Intelligence</span></span></a>
+<nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><span class="nu" lang="nl" title="Nederlands" aria-current="page">NL</span><a href="../en/approach/" hreflang="en" lang="en" title="English">EN</a><a href="../de/arbeitsweise/" hreflang="de" lang="de" title="Deutsch">DE</a></nav></div>
+<h1>Zo bouw ik AI in apps</h1>
+<p class="intro">Een AI-functie die het in een demo goed doet is snel gemaakt. Een functie waar gebruikers elke dag op kunnen vertrouwen vraagt meer. Daarom meet ik eerst en bouw ik daarna. Hieronder drie voorbeelden uit mijn eigen apps.</p>
+<h2>Mijn werkwijze</h2>
+<ul class="punten">
+<li><b>Een vaste testset met juiste antwoorden.</b> Bij elke wijziging van een prompt of model draait dezelfde test. Het rapport laat per stap zien wat beter en wat slechter werd.</li>
+<li><b>Het model kiezen op meting.</b> Ik test het grote, middelste en kleinste model op dezelfde opgaven. Daarna kies ik op kwaliteit en kosten per gebruiker.</li>
+<li><b>Kosten vooraf meten.</b> Eerst een kleine proef met hetzelfde model. Pas dan de grote run, altijd met een harde grens.</li>
+<li><b>Meten in gebruik.</b> Ook na de lancering houdt de app bij hoe goed de AI werkt.</li>
+<li><b>Geen AI waar een vaste regel volstaat.</b> Een agent of taalmodel zet ik alleen in als de meting laat zien dat het iets oplevert.</li>
+</ul>
+<h2>Technieken en waar ik ze gebruik</h2>
+<h3 id="g-apps">Apps en webapps</h3>
+<table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
+<tr id="t-python"><td>Python</td><td>SM, CN, VS</td><td>De server van SpecsMapper en CanopyNote, en alle meet- en rekenscripts</td></tr>
+<tr id="t-android"><td>Android (Kotlin)</td><td>VS</td><td>De app zelf, inclusief het getrainde model</td></tr>
+<tr id="t-uitrollen"><td>Webapps, accounts en betalen</td><td>SM, CN</td><td>Webapps op Fly.io en Cloudflare, met accounts en betalen via Mollie</td></tr>
+<tr id="t-data"><td>Grote datasets</td><td>VS</td><td>Open Food Facts: ruim 116.000 Nederlandse producten, gekoppeld en gecontroleerd op foute gegevens</td></tr>
+</tbody></table>
+<h3 id="g-ai">AI</h3>
+<table class="tabel"><thead><tr><th>Techniek</th><th>Waar</th><th>Hoe</th></tr></thead><tbody>
+<tr id="t-llm"><td>Taalmodellen (Claude API)</td><td>SM, CN</td><td>Gegevens uit pdf&#x27;s en uit gesproken notities halen, live voor gebruikers</td></tr>
+<tr id="t-json"><td>Gestructureerde uitvoer</td><td>SM, VS</td><td>Het model antwoordt altijd in vaste velden, zodat de app de uitkomst kan controleren</td></tr>
+<tr id="t-rag"><td>RAG en vectorzoeken</td><td>SM, VS</td><td>De juiste ETIM-klasse vinden uit ruim 5.600; vergelijkbare producten vinden voor alternatieven</td></tr>
+<tr id="t-evaluatie"><td>Testsets en evaluatie</td><td>SM, CN</td><td>22 datasheets en 144 opnames met juiste antwoorden, per stap gemeten en vergeleken met de vorige run</td></tr>
+<tr id="t-modelkeuze"><td>Modelkeuze</td><td>Alle drie</td><td>Opus, Sonnet en Haiku op dezelfde opgaven, gekozen op kwaliteit en kosten</td></tr>
+<tr id="t-monitoring"><td>Kwaliteit in productie</td><td>CN</td><td>Per week: welke velden gebruikers zelf verbeteren, vragen per boom, kosten en duur</td></tr>
+<tr id="t-agents"><td>Agents (LangGraph)</td><td>VS</td><td>Een agent gemeten tegen een vaste werkwijze; de vaste werkwijze bleek even goed en vijf keer goedkoper</td></tr>
+<tr id="t-ml"><td>Eigen modellen trainen</td><td>VS</td><td>Een classificatiemodel (scikit-learn) op 21.000 producten, overgezet naar de app op de telefoon</td></tr>
+<tr id="t-spraak"><td>Spraak naar tekst</td><td>CN</td><td>Twee spraakdiensten: de tweede controleert de stamdiameters van de eerste</td></tr>
+<tr id="t-beeld"><td>Beeld lezen</td><td>VS</td><td>Waarden van een foto van het etiket aflezen, op de telefoon en met Claude</td></tr>
+<tr id="t-kosten"><td>AI-kosten beheersen</td><td>Alle drie</td><td>Proef vooraf, harde grens per run, batchverwerking tegen halve prijs</td></tr>
+<tr id="t-aiact"><td>AI-verordening</td><td>SM</td><td>Artikel 50 over het markeren van AI-tekst nagelopen voor de tekstfunctie</td></tr>
+</tbody></table>
+<p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, VS = Voedingsscanner</p>
+<section class="app" id="specsmapper"><h2><a href="https://specsmapper.com/nl/">SpecsMapper</a>: datasheets omzetten naar ETIM</h2>
+<p><b>Het probleem.</b> Groothandels in de installatietechniek werken met productgegevens in de standaard ETIM. Bij veel leveranciers staan die gegevens alleen in pdf-datasheets.</p>
+<p><b>De aanpak.</b> Claude leest de pdf en vult de ETIM-kenmerken in, met bij elke waarde de pagina en een letterlijk citaat. De app controleert of dat citaat echt in de pdf staat. Voor de juiste productklasse zoekt een klein vectormodel op de server eerst de 60 best passende klassen uit de ruim 5.600 van ETIM. Claude kiest daaruit. Twijfelt het model, dan krijgt het alsnog de volledige lijst.</p>
+<p><b>De modelkeuze.</b> Op 11 datasheets las Opus 110 van 110 velden goed, Sonnet en Haiku 108. Voor het kiezen van de klasse bleek Haiku te zwak. De app werkt met Opus.</p>
+<p><b>Hoe ik meet.</b> Een vaste testset van 22 datasheets met juiste antwoorden. Klasse 16 van 16 goed, kenmerken 152 van 162 goed, geen verzonnen citaat. Op 9 datasheets buiten het eigen segment koos de app 9 keer de goede klasse. Het vangnet met de volledige lijst was op 25 datasheets 1 keer nodig.</p>
+<p><b>Wat ik bewust niet deed.</b> Ik testte vier andere zoekmodellen en een combinatie met gewoon woordzoeken. Geen ervan deed het meetbaar beter, dus het kleine model bleef.</p>
+</section>
+<section class="app" id="canopynote"><h2><a href="https://canopynote.com">CanopyNote</a>: van ingesproken notitie naar boomrapport</h2>
+<p><b>Het probleem.</b> Een boomadviseur loopt langs tientallen bomen, noteert per boom soort, stamdiameter, conditie en advies, en werkt dat daarna uit tot een rapport.</p>
+<p><b>De aanpak.</b> De adviseur spreekt per boom in wat er te zien is. Een spraakdienst maakt er tekst van. Claude zet die tekst om naar velden. Een tweede spraakdienst controleert de stamdiameters. Twijfelt de app, dan vraagt hij het na. Zo komt een twijfelgeval niet ongemerkt in het rapport.</p>
+<p><b>De modelkeuze.</b> Op uitgeschreven testnotities vulden Haiku, Sonnet en Opus bij de Britse notities 90,9%, 92,5% en 93,0% van de velden goed in. Opus was twee keer zo duur als Sonnet voor een half procentpunt meer. De app werkt met Sonnet.</p>
+<p><b>Hoe ik meet.</b> Een vaste testset van 144 opnames: twaalf notities, vier stemmen per land, opgenomen in stilte, wind en storm. Uitkomst: 96,3% van de 722 velden goed en 1 veld stil fout. De tweede spraakdienst ving 11 van de 11 verkeerd verstane diameters. Kosten ongeveer 21 dollarcent per terrein van 40 bomen (verwerkt als batch). In gebruik houdt de app per week bij welke velden adviseurs zelf verbeteren. Zo zie ik hoe goed de AI werkt, zonder aparte controle achteraf.</p>
+<p><b>Wat ik bewust niet deed.</b> Een lange lijst met vaktermen voor de spraakdienst leverde niets op. De zekerheid per woord van de spraakdienst ook niet: 7 van de 8 verkeerde diameters hadden een hoge zekerheid. Beide gingen eruit.</p>
+</section>
+<section class="app" id="voedingsscanner"><h2>Voedingsscanner: gezondheid van een product, met open regels <span class="klein">(werktitel, in ontwikkeling)</span></h2>
+<p><b>Het probleem.</b> Een gezondheidscijfer voor een product is pas bruikbaar als je kan zien hoe het tot stand komt.</p>
+<p><b>De aanpak.</b> Het oordeel komt uit vaste regels en officiële bronnen. AI zoekt en leest, maar oordeelt niet. Waar een Nutri-Score ontbreekt, bepaalt een klein rekenmodel uit de productnaam met welke tabel de app rekent. Dat model heb ik zelf getraind op ruim 21.000 producten. Het draait op de telefoon en is 0,8 MB groot. In een test koos het in 92% van de gevallen goed. De vaste woordregel die het verving haalde 83%.</p>
+<p><b>Agent of vaste stap?</b> Voor het zoeken naar ontbrekende voedingswaarden vergeleek ik een agent met een vaste werkwijze op 35 producten. De agent kiest zelf zijn bronnen en beoordeelt ze. De vaste werkwijze laat een foto van het etiket lezen en volgt verder vaste regels. Resultaat: de vaste werkwijze had 20 keer alle waarden goed en 2 fouten voor 21 dollarcent. De agent had 19 keer alles goed en 1 fout voor 1,05 dollar. Hier is een agent dus een dure omweg.</p>
+<p><b>Hoe ik meet.</b> Ook de juiste antwoorden kijk ik na. Bij 5 producten las de AI andere waarden dan de databank noemde. Op de foto&#x27;s bleek de AI gelijk te hebben: de databank hoorde bij een andere versie van het etiket.</p>
+</section>
+<div class="afsluiting"><p>Een app of webapp laten ontwikkelen? Of een eigen idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
+<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
+<a class="terug" href="../">← Terug naar de startpagina</a>
+<footer>VDLIntelligence | KvK 66394597</footer>
+</main></body></html>

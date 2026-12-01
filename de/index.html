@@ -44,6 +44,8 @@
   .tags li { font-family:var(--mono); font-size:.9375rem; padding:.3rem .75rem; border-radius:999px; background:var(--tag); border:1px solid var(--lijn); text-shadow:none;
     -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   .noot { margin:0; font-size:.9375rem; color:var(--zacht); }
+  .meer { display:inline-block; margin-top:.35rem; color:var(--accent); text-decoration:none; font-weight:500; }
+  .meer:hover { text-decoration:underline; }
   /* Expertise: groepsnaam boven kleine pilletjes */
   .expertise { display:grid; gap:.55rem; }
   .expertise h3 { margin:0 0 .3rem; font-family:var(--kop); font-weight:500; font-size:.875rem; color:var(--accent); }
@@ -76,6 +78,14 @@
     .app-url { grid-column:1; grid-row:auto; }
     :root { --waas2:rgba(6,18,26,.68); }
   }
+  /* werkwijze-links */
+  .tags li a { color:inherit; text-decoration:none; }
+  .tags li:has(a:hover) { background:rgba(143,224,230,.28); }
+  .expertise h3 a { color:inherit; text-decoration:none; } .expertise h3 a:hover { text-decoration:underline; }
+  .applijst li { border-top:1px solid var(--lijn); } .applijst li:last-child { border-bottom:1px solid var(--lijn); }
+  .applijst li a, .applijst li:last-child a { border:0; }
+  .applijst .app-ai { display:inline-block; margin:-.3rem 0 .55rem; font-family:var(--mono); font-size:.75rem; color:var(--accent); text-decoration:none; }
+  .applijst .app-ai:hover { text-decoration:underline; }
 </style></head><body><main class="pagina">
   <nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><a href="../" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="../en/" hreflang="en" lang="en" title="English">EN</a><span class="nu" lang="de" title="Deutsch" aria-current="page">DE</span></nav>
   <section class="groep rol">
@@ -86,17 +96,17 @@
     <p class="intro">Sie möchten eine App oder Web-App entwickeln lassen? Oder eine eigene Idee umsetzen?<br>Nehmen Sie Kontakt auf, um die Möglichkeiten zu besprechen.</p>
     <h2>Expertise</h2>
     <div class="expertise">
-      <div><h3>Apps und Web-Apps</h3><ul class="tags"><li>Web-Apps</li><li>Android-Apps</li><li>Python</li><li>Zahlungen und Konten</li><li>Cloud-Hosting</li></ul></div>
-      <div><h3>KI</h3><ul class="tags"><li>LLM-Anwendungen</li><li>Claude API</li><li>Dokumentenextraktion</li><li>RAG</li><li>Vektorsuche</li></ul></div>
+      <div><h3><a href="arbeitsweise/#g-apps">Apps und Web-Apps</a></h3><ul class="tags"><li><a href="arbeitsweise/#t-python">Python</a></li><li><a href="arbeitsweise/#t-android">Android (Kotlin)</a></li><li><a href="arbeitsweise/#t-uitrollen">Web-Apps, Konten und Zahlungen</a></li><li><a href="arbeitsweise/#t-data">Große Datensätze</a></li></ul></div>
+      <div><h3><a href="arbeitsweise/#g-ai">KI</a></h3><ul class="tags"><li><a href="arbeitsweise/#t-llm">Sprachmodelle (Claude API)</a></li><li><a href="arbeitsweise/#t-json">Strukturierte Ausgabe</a></li><li><a href="arbeitsweise/#t-rag">RAG und Vektorsuche</a></li><li><a href="arbeitsweise/#t-evaluatie">Testsets und Evaluierung</a></li><li><a href="arbeitsweise/#t-modelkeuze">Modellwahl</a></li><li><a href="arbeitsweise/#t-monitoring">Qualität im Betrieb</a></li><li><a href="arbeitsweise/#t-agents">Agenten (LangGraph)</a></li><li><a href="arbeitsweise/#t-ml">Eigene Modelle trainieren</a></li><li><a href="arbeitsweise/#t-spraak">Sprache zu Text</a></li><li><a href="arbeitsweise/#t-beeld">Bilder lesen</a></li><li><a href="arbeitsweise/#t-kosten">KI-Kosten steuern</a></li><li><a href="arbeitsweise/#t-aiact">KI-Verordnung</a></li></ul></div>
     </div>
-    <p class="noot">Und mehr.</p>
+    <p class="noot">Und mehr.<br><a class="meer" href="arbeitsweise/">Wie ich KI in Apps integriere →</a></p>
   </section>
 
   <section class="groep apps">
     <h2>Produkte</h2>
     <ul class="applijst">
-      <li><a href="https://specsmapper.com/de/"><span class="app-naam">SpecsMapper<span class="app-taal">NL · EN · DE</span></span><span class="app-wat">Web-App, die PDF-Datenblätter in ETIM-Produktdaten umwandelt, für Hersteller und Importeure</span><span class="app-url">specsmapper.com ↗</span></a></li>
-      <li><a href="https://canopynote.com"><span class="app-naam">CanopyNote<span class="app-taal">EN</span></span><span class="app-wat">Baumlisten und Gutachten für Baumsachverständige</span><span class="app-url">canopynote.com ↗</span></a></li>
+      <li><a href="https://specsmapper.com/de/"><span class="app-naam">SpecsMapper<span class="app-taal">NL · EN · DE</span></span><span class="app-wat">Web-App, die PDF-Datenblätter in ETIM-Produktdaten umwandelt, für Hersteller und Importeure</span><span class="app-url">specsmapper.com ↗</span></a><a class="app-ai" href="arbeitsweise/#specsmapper">KI-Ansatz →</a></li>
+      <li><a href="https://canopynote.com"><span class="app-naam">CanopyNote<span class="app-taal">EN</span></span><span class="app-wat">Baumlisten und Gutachten für Baumsachverständige</span><span class="app-url">canopynote.com ↗</span></a><a class="app-ai" href="arbeitsweise/#canopynote">KI-Ansatz →</a></li>
       <li><a href="https://medirust.nl"><span class="app-naam">MediRust<span class="app-taal">NL</span></span><span class="app-wat">Medikamentenerinnerung für ältere Menschen</span><span class="app-url">medirust.nl ↗</span></a></li>
       <li><a href="https://energievriend.nl"><span class="app-naam">EnergieVriend<span class="app-taal">NL</span></span><span class="app-wat">unabhängiger Energieplan für Ihr Zuhause</span><span class="app-url">energievriend.nl ↗</span></a></li>
       <li><a href="https://energievriend.nl/adviseurs"><span class="app-naam">EnergieVriend Pro<span class="app-taal">NL</span></span><span class="app-wat">Rechenhilfe für Energieberater: Wohnhäuser, Eigentümergemeinschaften und Gewerbedächer</span><span class="app-url">energievriend.nl/adviseurs ↗</span></a></li>

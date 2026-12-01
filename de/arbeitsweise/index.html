@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie ich KI in Apps integriere | VDLIntelligence</title>
+<meta name="description" content="Wie ich KI in Apps integriere und messe: Testsets, Modellwahl, RAG, eigene Modelle und Agenten, mit Zahlen aus SpecsMapper, CanopyNote und einer Lebensmittel-Scanner-App.">
+<link rel="canonical" href="https://vdlintelligence.nl/de/arbeitsweise/">
+<link rel="alternate" hreflang="nl" href="https://vdlintelligence.nl/werkwijze/">
+<link rel="alternate" hreflang="en" href="https://vdlintelligence.nl/en/approach/">
+<link rel="alternate" hreflang="de" href="https://vdlintelligence.nl/de/arbeitsweise/">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../werkwijze.css">
+<style>:root { --foto: url("../../img/achtergrond.webp"); }</style>
+</head><body><main class="kolom">
+<div class="kopregel"><a class="merk" href="../../de/"><svg class="logo-tegel" viewBox="0 6 52 52" aria-hidden="true"><defs><linearGradient id="tB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f7a"/><stop offset="1" stop-color="#25aab4"/></linearGradient></defs><rect x="0" y="6" width="52" height="52" rx="12" fill="url(#tB2)"/><rect x="9.0" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="15.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="9.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="27.5" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="34.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="9.0" y="40.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="21.5" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/></svg><span><b>VDL</b><span>Intelligence</span></span></a>
+<nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><a href="../../werkwijze/" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="../../en/approach/" hreflang="en" lang="en" title="English">EN</a><span class="nu" lang="de" title="Deutsch" aria-current="page">DE</span></nav></div>
+<h1>Wie ich KI in Apps integriere</h1>
+<p class="intro">Eine KI-Funktion, die in einer Demo gut funktioniert, ist schnell erstellt. Eine Funktion, auf die sich Nutzer jeden Tag verlassen können, erfordert mehr. Deshalb messe ich zuerst und entwickle danach. Im Folgenden drei Beispiele aus meinen eigenen Apps.</p>
+<h2>Meine Arbeitsweise</h2>
+<ul class="punten">
+<li><b>Ein festes Testset mit richtigen Antworten.</b> Bei jeder Änderung eines Prompts oder Modells läuft derselbe Test. Der Bericht zeigt pro Schritt, was besser und was schlechter wurde.</li>
+<li><b>Das Modell nach Messung wählen.</b> Ich teste das große, mittlere und kleinste Modell mit denselben Aufgaben. Dann wähle ich nach Qualität und Kosten pro Nutzer.</li>
+<li><b>Kosten vorab messen.</b> Zuerst ein kleiner Probelauf mit demselben Modell. Erst dann der große Lauf, immer mit einer festen Obergrenze.</li>
+<li><b>Im Betrieb messen.</b> Auch nach dem Start verfolgt die App, wie gut die KI arbeitet.</li>
+<li><b>Keine KI, wo eine feste Regel reicht.</b> Einen Agenten oder ein Sprachmodell setze ich nur ein, wenn die Messung zeigt, dass es etwas bringt.</li>
+</ul>
+<h2>Techniken und wo ich sie einsetze</h2>
+<h3 id="g-apps">Apps und Web-Apps</h3>
+<table class="tabel"><thead><tr><th>Technik</th><th>Wo</th><th>Wie</th></tr></thead><tbody>
+<tr id="t-python"><td>Python</td><td>SM, CN, LS</td><td>Die Server von SpecsMapper und CanopyNote sowie alle Mess- und Rechenskripte</td></tr>
+<tr id="t-android"><td>Android (Kotlin)</td><td>LS</td><td>Die App selbst, einschließlich des trainierten Modells</td></tr>
+<tr id="t-uitrollen"><td>Web-Apps, Konten und Zahlungen</td><td>SM, CN</td><td>Web-Apps auf Fly.io und Cloudflare, mit Konten und Zahlung über Mollie</td></tr>
+<tr id="t-data"><td>Große Datensätze</td><td>LS</td><td>Open Food Facts: mehr als 116.000 niederländische Produkte, verknüpft und auf fehlerhafte Daten geprüft</td></tr>
+</tbody></table>
+<h3 id="g-ai">KI</h3>
+<table class="tabel"><thead><tr><th>Technik</th><th>Wo</th><th>Wie</th></tr></thead><tbody>
+<tr id="t-llm"><td>Sprachmodelle (Claude API)</td><td>SM, CN</td><td>Daten aus PDFs und aus gesprochenen Notizen gewinnen, live für Nutzer</td></tr>
+<tr id="t-json"><td>Strukturierte Ausgabe</td><td>SM, LS</td><td>Das Modell antwortet immer in festen Feldern, damit die App das Ergebnis prüfen kann</td></tr>
+<tr id="t-rag"><td>RAG und Vektorsuche</td><td>SM, LS</td><td>Die richtige ETIM-Klasse unter mehr als 5.600 finden; ähnliche Produkte für Alternativen finden</td></tr>
+<tr id="t-evaluatie"><td>Testsets und Evaluierung</td><td>SM, CN</td><td>22 Datenblätter und 144 Aufnahmen mit richtigen Antworten, pro Schritt gemessen und mit dem vorigen Lauf verglichen</td></tr>
+<tr id="t-modelkeuze"><td>Modellwahl</td><td>Alle drei</td><td>Opus, Sonnet und Haiku mit denselben Aufgaben, gewählt nach Qualität und Kosten</td></tr>
+<tr id="t-monitoring"><td>Qualität im Betrieb</td><td>CN</td><td>Pro Woche: welche Felder Nutzer selbst korrigieren, Rückfragen pro Baum, Kosten und Dauer</td></tr>
+<tr id="t-agents"><td>Agenten (LangGraph)</td><td>LS</td><td>Ein Agent im Vergleich mit einem festen Ablauf; der feste Ablauf war ebenso gut und fünfmal günstiger</td></tr>
+<tr id="t-ml"><td>Eigene Modelle trainieren</td><td>LS</td><td>Ein Klassifikationsmodell (scikit-learn) mit 21.000 Produkten, übertragen in die App auf dem Smartphone</td></tr>
+<tr id="t-spraak"><td>Sprache zu Text</td><td>CN</td><td>Zwei Sprachdienste: Der zweite prüft die Stammdurchmesser des ersten</td></tr>
+<tr id="t-beeld"><td>Bilder lesen</td><td>LS</td><td>Werte von einem Foto des Etiketts ablesen, auf dem Smartphone und mit Claude</td></tr>
+<tr id="t-kosten"><td>KI-Kosten steuern</td><td>Alle drei</td><td>Probelauf vorab, feste Obergrenze pro Lauf, Stapelverarbeitung zum halben Preis</td></tr>
+<tr id="t-aiact"><td>KI-Verordnung</td><td>SM</td><td>Artikel 50 zur Kennzeichnung von KI-Texten für die Textfunktion geprüft</td></tr>
+</tbody></table>
+<p class="intro" style="font-size:.8125rem;margin-top:.6rem">SM = SpecsMapper, CN = CanopyNote, LS = Lebensmittel-Scanner</p>
+<section class="app" id="specsmapper"><h2><a href="https://specsmapper.com/de/">SpecsMapper</a>: Datenblätter in ETIM umwandeln</h2>
+<p><b>Das Problem.</b> Großhändler in der Installationstechnik arbeiten mit Produktdaten im Standard ETIM. Bei vielen Lieferanten stehen diese Daten nur in PDF-Datenblättern.</p>
+<p><b>Der Ansatz.</b> Claude liest das PDF und füllt die ETIM-Merkmale aus, zu jedem Wert mit Seite und wörtlichem Zitat. Die App prüft, ob das Zitat wirklich im PDF steht. Für die richtige Produktklasse wählt ein kleines Vektormodell auf dem Server zuerst die 60 passendsten Klassen aus den mehr als 5.600 von ETIM. Claude wählt daraus. Ist das Modell unsicher, bekommt es doch die vollständige Liste.</p>
+<p><b>Die Modellwahl.</b> Bei 11 Datenblättern las Opus 110 von 110 Feldern richtig, Sonnet und Haiku 108. Für die Wahl der Klasse war Haiku zu schwach. Die App arbeitet mit Opus.</p>
+<p><b>Wie ich messe.</b> Ein festes Testset aus 22 Datenblättern mit richtigen Antworten. Klasse 16 von 16 richtig, Merkmale 152 von 162 richtig, kein erfundenes Zitat. Bei 9 Datenblättern außerhalb des eigenen Segments wählte die App 9-mal die richtige Klasse. Das Sicherheitsnetz mit der vollständigen Liste war bei 25 Datenblättern einmal nötig.</p>
+<p><b>Was ich bewusst nicht getan habe.</b> Ich habe vier andere Suchmodelle und eine Kombination mit einfacher Wortsuche getestet. Keines war messbar besser, also blieb das kleine Modell.</p>
+</section>
+<section class="app" id="canopynote"><h2><a href="https://canopynote.com">CanopyNote</a>: von der gesprochenen Notiz zum Baumgutachten</h2>
+<p><b>Das Problem.</b> Ein Baumsachverständiger geht an Dutzenden Bäumen vorbei, notiert zu jedem Baum Art, Stammdurchmesser, Zustand und Empfehlung und arbeitet das danach zu einem Gutachten aus.</p>
+<p><b>Der Ansatz.</b> Der Sachverständige spricht pro Baum ein, was zu sehen ist. Ein Sprachdienst macht daraus Text. Claude wandelt den Text in Felder um. Ein zweiter Sprachdienst prüft die Stammdurchmesser. Ist die App unsicher, fragt sie nach. So gelangt kein Zweifelsfall unbemerkt ins Gutachten.</p>
+<p><b>Die Modellwahl.</b> Bei transkribierten Testnotizen füllten Haiku, Sonnet und Opus bei den britischen Notizen 90,9 %, 92,5 % und 93,0 % der Felder richtig aus. Opus kostete doppelt so viel wie Sonnet für einen halben Prozentpunkt mehr. Die App arbeitet mit Sonnet.</p>
+<p><b>Wie ich messe.</b> Ein festes Testset aus 144 Aufnahmen: zwölf Notizen, vier Stimmen pro Land, aufgenommen bei Stille, Wind und Sturm. Ergebnis: 96,3 % von 722 Feldern richtig und 1 Feld unbemerkt falsch. Der zweite Sprachdienst fing 11 von 11 falsch verstandenen Durchmessern ab. Kosten etwa 21 US-Cent pro Gelände mit 40 Bäumen (als Stapel verarbeitet). Im Betrieb verfolgt die App pro Woche, welche Felder Sachverständige selbst korrigieren. So sehe ich, wie gut die KI arbeitet, ohne nachträgliche Extraprüfung.</p>
+<p><b>Was ich bewusst nicht getan habe.</b> Eine lange Liste mit Fachbegriffen für den Sprachdienst brachte nichts. Die Sicherheit pro Wort des Sprachdienstes ebenfalls nicht: 7 der 8 falschen Durchmesser hatten eine hohe Sicherheit. Beides wurde entfernt.</p>
+</section>
+<section class="app" id="voedingsscanner"><h2>Lebensmittel-Scanner: wie gesund ein Produkt ist, mit offenen Regeln <span class="klein">(Arbeitstitel, in Entwicklung, Niederländisch)</span></h2>
+<p><b>Das Problem.</b> Eine Gesundheitsnote für ein Produkt ist nur nützlich, wenn man sehen kann, wie sie zustande kommt.</p>
+<p><b>Der Ansatz.</b> Das Urteil kommt aus festen Regeln und offiziellen Quellen. KI sucht und liest, urteilt aber nicht. Fehlt ein Nutri-Score, bestimmt ein kleines Modell anhand des Produktnamens, mit welcher Tabelle die App rechnet. Dieses Modell habe ich selbst mit mehr als 21.000 Produkten trainiert. Es läuft auf dem Smartphone und ist 0,8 MB groß. In einem Test lag es in 92 % der Fälle richtig. Die feste Wortregel, die es ersetzte, erreichte 83 %.</p>
+<p><b>Agent oder fester Schritt?</b> Für die Suche nach fehlenden Nährwerten habe ich einen Agenten mit einem festen Ablauf an 35 Produkten verglichen. Der Agent wählt seine Quellen selbst und beurteilt sie. Der feste Ablauf lässt ein Foto des Etiketts lesen und folgt sonst festen Regeln. Ergebnis: Der feste Ablauf hatte 20-mal alle Werte richtig und 2 Fehler, für 21 US-Cent. Der Agent hatte 19-mal alles richtig und 1 Fehler, für 1,05 Dollar. Hier ist ein Agent also ein teurer Umweg.</p>
+<p><b>Wie ich messe.</b> Auch die richtigen Antworten prüfe ich nach. Bei 5 Produkten las die KI andere Werte, als die Datenbank angab. Die Fotos zeigten, dass die KI recht hatte: Die Datenbank gehörte zu einer anderen Version des Etiketts.</p>
+</section>
+<div class="afsluiting"><p>Sie möchten eine App oder Web-App entwickeln lassen? Oder eine eigene Idee umsetzen?<br>Nehmen Sie Kontakt auf, um die Möglichkeiten zu besprechen.</p>
+<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
+<a class="terug" href="../../de/">← Zurück zur Startseite</a>
+<footer>VDLIntelligence, Niederlande | Handelsregister KvK 66394597</footer>
+</main></body></html>

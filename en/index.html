@@ -44,6 +44,8 @@
   .tags li { font-family:var(--mono); font-size:.9375rem; padding:.3rem .75rem; border-radius:999px; background:var(--tag); border:1px solid var(--lijn); text-shadow:none;
     -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   .noot { margin:0; font-size:.9375rem; color:var(--zacht); }
+  .meer { display:inline-block; margin-top:.35rem; color:var(--accent); text-decoration:none; font-weight:500; }
+  .meer:hover { text-decoration:underline; }
   /* Expertise: groepsnaam boven kleine pilletjes */
   .expertise { display:grid; gap:.55rem; }
   .expertise h3 { margin:0 0 .3rem; font-family:var(--kop); font-weight:500; font-size:.875rem; color:var(--accent); }
@@ -76,6 +78,14 @@
     .app-url { grid-column:1; grid-row:auto; }
     :root { --waas2:rgba(6,18,26,.68); }
   }
+  /* werkwijze-links */
+  .tags li a { color:inherit; text-decoration:none; }
+  .tags li:has(a:hover) { background:rgba(143,224,230,.28); }
+  .expertise h3 a { color:inherit; text-decoration:none; } .expertise h3 a:hover { text-decoration:underline; }
+  .applijst li { border-top:1px solid var(--lijn); } .applijst li:last-child { border-bottom:1px solid var(--lijn); }
+  .applijst li a, .applijst li:last-child a { border:0; }
+  .applijst .app-ai { display:inline-block; margin:-.3rem 0 .55rem; font-family:var(--mono); font-size:.75rem; color:var(--accent); text-decoration:none; }
+  .applijst .app-ai:hover { text-decoration:underline; }
 </style></head><body><main class="pagina">
   <nav class="taalwissel" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg><a href="../" hreflang="nl" lang="nl" title="Nederlands">NL</a><span class="nu" lang="en" title="English" aria-current="page">EN</span><a href="../de/" hreflang="de" lang="de" title="Deutsch">DE</a></nav>
   <section class="groep rol">
@@ -86,17 +96,17 @@
     <p class="intro">Looking to have an app or web app developed? Or bring your own idea to life?<br>Get in touch to discuss the possibilities.</p>
     <h2>Expertise</h2>
     <div class="expertise">
-      <div><h3>Apps and web apps</h3><ul class="tags"><li>Web apps</li><li>Android apps</li><li>Python</li><li>Payments and accounts</li><li>Cloud hosting</li></ul></div>
-      <div><h3>AI</h3><ul class="tags"><li>LLM applications</li><li>Claude API</li><li>Document extraction</li><li>RAG</li><li>Vector search</li></ul></div>
+      <div><h3><a href="approach/#g-apps">Apps and web apps</a></h3><ul class="tags"><li><a href="approach/#t-python">Python</a></li><li><a href="approach/#t-android">Android (Kotlin)</a></li><li><a href="approach/#t-uitrollen">Web apps, accounts and payments</a></li><li><a href="approach/#t-data">Large datasets</a></li></ul></div>
+      <div><h3><a href="approach/#g-ai">AI</a></h3><ul class="tags"><li><a href="approach/#t-llm">LLMs (Claude API)</a></li><li><a href="approach/#t-json">Structured output</a></li><li><a href="approach/#t-rag">RAG and vector search</a></li><li><a href="approach/#t-evaluatie">Test sets and evaluation</a></li><li><a href="approach/#t-modelkeuze">Model choice</a></li><li><a href="approach/#t-monitoring">Quality in production</a></li><li><a href="approach/#t-agents">Agents (LangGraph)</a></li><li><a href="approach/#t-ml">Training own models</a></li><li><a href="approach/#t-spraak">Speech to text</a></li><li><a href="approach/#t-beeld">Reading images</a></li><li><a href="approach/#t-kosten">Controlling AI costs</a></li><li><a href="approach/#t-aiact">EU AI Act</a></li></ul></div>
     </div>
-    <p class="noot">And more.</p>
+    <p class="noot">And more.<br><a class="meer" href="approach/">How I build AI into apps →</a></p>
   </section>
 
   <section class="groep apps">
     <h2>Products</h2>
     <ul class="applijst">
-      <li><a href="https://specsmapper.com/en/"><span class="app-naam">SpecsMapper<span class="app-taal">NL · EN · DE</span></span><span class="app-wat">web app that turns PDF datasheets into ETIM product data, for manufacturers and importers</span><span class="app-url">specsmapper.com ↗</span></a></li>
-      <li><a href="https://canopynote.com"><span class="app-naam">CanopyNote<span class="app-taal">EN</span></span><span class="app-wat">tree schedules and reports for arboricultural consultants</span><span class="app-url">canopynote.com ↗</span></a></li>
+      <li><a href="https://specsmapper.com/en/"><span class="app-naam">SpecsMapper<span class="app-taal">NL · EN · DE</span></span><span class="app-wat">web app that turns PDF datasheets into ETIM product data, for manufacturers and importers</span><span class="app-url">specsmapper.com ↗</span></a><a class="app-ai" href="approach/#specsmapper">AI approach →</a></li>
+      <li><a href="https://canopynote.com"><span class="app-naam">CanopyNote<span class="app-taal">EN</span></span><span class="app-wat">tree schedules and reports for arboricultural consultants</span><span class="app-url">canopynote.com ↗</span></a><a class="app-ai" href="approach/#canopynote">AI approach →</a></li>
       <li><a href="https://medirust.nl"><span class="app-naam">MediRust<span class="app-taal">NL</span></span><span class="app-wat">medication reminders for older people</span><span class="app-url">medirust.nl ↗</span></a></li>
       <li><a href="https://energievriend.nl"><span class="app-naam">EnergieVriend<span class="app-taal">NL</span></span><span class="app-wat">independent energy plan for your home</span><span class="app-url">energievriend.nl ↗</span></a></li>
       <li><a href="https://energievriend.nl/adviseurs"><span class="app-naam">EnergieVriend Pro<span class="app-taal">NL</span></span><span class="app-wat">calculation tool for energy advisers and coaches: homes, owners' associations and commercial roofs</span><span class="app-url">energievriend.nl/adviseurs ↗</span></a></li>

@@ -1,0 +1,57 @@
+/* Pagina's "Werkwijze" (NL), "Approach" (EN), "Arbeitsweise" (DE). Zelfde stijl als de startpagina, met een
+   donkerder waas zodat lange tekst goed leesbaar blijft op de foto. */
+:root { --ink:#ffffff; --zacht:rgba(255,255,255,.84); --accent:#8fe0e6; --lijn:rgba(255,255,255,.24);
+  --kop:"Space Grotesk","IBM Plex Sans","Segoe UI",system-ui,sans-serif; --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; color:var(--ink); font-family:var(--sans); font-size:1.0625rem; line-height:1.65;
+  background:#0d1a21; text-shadow:0 1px 10px rgba(0,0,0,.4); }
+body::before { content:""; position:fixed; top:0; left:0; right:0; height:100vh; height:100lvh; z-index:-1;
+  background: linear-gradient(rgba(6,18,26,.80),rgba(6,18,26,.80)), var(--foto) center / cover no-repeat, #0d1a21; }
+.kolom { max-width:50rem; margin:0 auto; padding:clamp(28px,6vh,64px) max(20px,5vw) 48px; }
+.kopregel { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:2.2rem; flex-wrap:wrap; }
+.merk { display:flex; align-items:center; gap:.6rem; font-family:var(--kop); font-size:1.375rem; letter-spacing:-.01em;
+  color:var(--ink); text-decoration:none; }
+.merk b { font-weight:700; } .merk span span { font-weight:500; color:var(--accent); }
+.logo-tegel { width:1.6em; height:1.6em; flex:none; }
+.taalwissel { display:flex; align-items:center; gap:.15rem; padding:.25rem .35rem .25rem .55rem; border:1px solid var(--accent);
+  border-radius:999px; background:rgba(15,111,122,.72); font-family:var(--mono); font-size:.8125rem; letter-spacing:.06em; text-shadow:none; }
+.taalwissel svg { width:1.05rem; height:1.05rem; margin-right:.3rem; fill:none; stroke:var(--accent); stroke-width:1.5; }
+.taalwissel a, .taalwissel .nu { padding:.12rem .5rem; border-radius:999px; color:var(--ink); text-decoration:none; }
+.taalwissel a:hover { background:rgba(255,255,255,.18); }
+.taalwissel .nu { background:var(--accent); color:#0d1a21; font-weight:500; }
+h1 { margin:0 0 .8rem; font-family:var(--kop); font-weight:600; font-size:clamp(1.75rem,4vw,2.4rem); line-height:1.15; letter-spacing:-.02em; }
+.intro { margin:0 0 1rem; color:var(--zacht); font-size:1.125rem; max-width:62ch; }
+h2 { margin:2.6rem 0 .9rem; font-family:var(--kop); font-weight:600; font-size:1.375rem; letter-spacing:-.01em; }
+h2 .klein { font-weight:400; font-size:.95rem; color:var(--zacht); }
+p { margin:0 0 .9rem; }
+p b, li b { color:var(--accent); font-weight:600; }
+ul.punten { margin:0; padding-left:1.1rem; display:grid; gap:.45rem; }
+.tabel { width:100%; border-collapse:collapse; font-size:.9375rem; line-height:1.45; }
+.tabel th { text-align:left; font-family:var(--mono); font-weight:500; font-size:.75rem; text-transform:uppercase;
+  letter-spacing:.1em; color:var(--zacht); padding:.4rem .6rem .4rem 0; border-bottom:1px solid var(--lijn); }
+.tabel td { vertical-align:top; padding:.55rem .6rem .55rem 0; border-bottom:1px solid var(--lijn); }
+.tabel td:first-child { font-family:var(--kop); font-weight:600; width:27%; }
+.tabel td:nth-child(2) { color:var(--accent); font-family:var(--mono); font-size:.8125rem; width:23%; }
+.tabel td:nth-child(3) { color:var(--zacht); }
+h3 { margin:1.6rem 0 .4rem; font-family:var(--kop); font-weight:500; font-size:1rem; color:var(--accent); }
+.tabel tr, h3, .app { scroll-margin-top:1.5rem; }
+.tabel tr:target td { background:rgba(143,224,230,.16); }
+.tabel tr:target td:first-child { box-shadow:inset 3px 0 0 var(--accent); padding-left:.6rem; }
+.app:target h2 { color:var(--accent); }
+.app { margin-top:2.6rem; padding-top:.2rem; border-top:1px solid var(--lijn); }
+.app h2 { margin-top:1.4rem; }
+.app h2 a { color:inherit; text-decoration:none; } .app h2 a:hover { text-decoration:underline; }
+.afsluiting { margin-top:3rem; padding:1.2rem 1.3rem; border:1px solid var(--accent); border-radius:14px; background:rgba(15,111,122,.25); }
+.afsluiting p { margin:0 0 .5rem; }
+.mail { font-family:var(--mono); color:var(--accent); text-decoration:none; overflow-wrap:anywhere; }
+.mail:hover, .terug:hover { text-decoration:underline; }
+.terug { display:inline-block; margin-top:2rem; font-family:var(--mono); font-size:.875rem; color:var(--accent); text-decoration:none; }
+footer { margin-top:1.6rem; font-family:var(--mono); font-size:.75rem; color:var(--zacht); }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+@media (max-width: 640px) {
+  .tabel thead { display:none; }
+  .tabel, .tabel tbody, .tabel tr, .tabel td { display:block; width:auto !important; }
+  .tabel tr { padding:.6rem 0; border-bottom:1px solid var(--lijn); }
+  .tabel td { border:0; padding:.05rem 0; }
+}
