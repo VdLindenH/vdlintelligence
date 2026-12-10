@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaarplaatsen beheren: een voorbeeld voor een camping | VDLIntelligence</title>
+<meta name="description" content="Voorbeeld van maatwerk voor campings en vakantieparken met jaarplaatsen: jaargeld, termijnen, meterstanden, wachtlijst en een portaal voor de jaarplaatshouder. Met video en een demo om zelf te proberen.">
+<link rel="canonical" href="https://vdlintelligence.nl/voorbeeld-camping/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../werkwijze.css">
+<style>:root { --foto: url("../img/achtergrond.webp"); }
+  .melding { margin:0 0 1.4rem; padding:.7rem 1rem; border-left:3px solid var(--accent); border-radius:0 10px 10px 0;
+    background:rgba(15,111,122,.25); color:var(--zacht); font-size:.9375rem; }
+  .video { margin:1.6rem 0 0; }
+  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:12px; border:1px solid var(--lijn); background:#0d1a21; }
+  figcaption { margin-top:.45rem; font-size:.875rem; color:var(--zacht); }
+  .beelden { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin:1.4rem 0 0; }
+  .beelden figure { margin:0; }
+  .beelden img { display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--lijn); }
+  .beelden .breed { grid-column:1 / -1; }
+  .beelden .telefoon img { max-width:240px; }
+  .beelden a:focus-visible img { outline:2px solid var(--accent); outline-offset:3px; }
+  .demo-link { font-family:var(--kop); font-weight:600; font-size:1.125rem; color:var(--accent); }
+  .demo-link:hover { text-decoration:none; }
+  @media (max-width: 640px) { .beelden { grid-template-columns:1fr; } }
+</style>
+</head><body><main class="kolom">
+<div class="kopregel"><a class="merk" href="../"><svg class="logo-tegel" viewBox="0 6 52 52" aria-hidden="true"><defs><linearGradient id="tB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f7a"/><stop offset="1" stop-color="#25aab4"/></linearGradient></defs><rect x="0" y="6" width="52" height="52" rx="12" fill="url(#tB2)"/><rect x="9.0" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="15.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="15.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="9.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="21.5" y="27.5" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="34.0" y="27.5" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="9.0" y="40.0" width="9.5" height="9.5" rx="2" fill="#ffffff"/><rect x="21.5" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/><rect x="34.0" y="40.0" width="9.5" height="9.5" rx="2" fill="rgba(255,255,255,.28)"/></svg><span><b>VDL</b><span>Intelligence</span></span></a></div>
+<h1>Jaarplaatsen beheren: een voorbeeld voor een camping</h1>
+<p class="melding">Voorbeeld van maatwerk met een fictief park. Werkt met demogegevens; bij een echt park wordt het gekoppeld aan het eigen boekingssysteem.</p>
+<p class="intro">Camping De Voorbeeldhoeve heeft veertig jaarplaatsen en een wachtlijst. Het park beheert jaargeld, termijnen, meterstanden en mededelingen op één plek. De jaarplaatshouder ziet in een eigen portaal de facturen, betaalt online en volgt het eigen verbruik.</p>
+<figure class="video">
+<video controls playsinline muted preload="none" poster="img/video-poster.webp" width="1920" height="1080">
+<source src="demo-voorbeeldhoeve.mp4" type="video/mp4">
+</video>
+<figcaption>In drie minuten door het beheer en het portaal.</figcaption>
+</figure>
+
+<h2>Voor het park</h2>
+<ul class="punten">
+<li>Overzicht per jaarplaats: houder, jaargeld, betaalde en open termijnen en verbruik.</li>
+<li>Waarschuwingen volgens de RECRON-voorwaarden voor vaste plaatsen (versie 2016): het nieuwe jaargeld drie maanden voor het einde van het overeenkomstjaar bekendmaken, een aanmerkelijke verhoging achttien maanden vooraf aankondigen en de termijn van twee weken na een aanmaning.</li>
+<li>Nieuw jaargeld getoetst: boven 10% verhoging vraagt de app om een onderbouwing.</li>
+<li>Een vrije plaats aanbieden aan de eerste op de wachtlijst bij wie de plaats past.</li>
+<li>Meterstanden opnemen op de telefoon, bij de plaats zelf. De app rekent het verbruik uit en let op typfouten.</li>
+<li>Mededelingen voor alle jaarplaatshouders.</li>
+</ul>
+<div class="beelden">
+<figure class="breed"><a href="img/02-overzicht-waarschuwingen.webp"><img src="img/02-overzicht-waarschuwingen.webp" width="1600" height="1000" loading="lazy" alt="Overzicht van de jaarplaatsen met bezetting, jaargeld, openstaande bedragen en waarschuwingen"></a><figcaption>Overzicht met waarschuwingen.</figcaption></figure>
+<figure><a href="img/04-jaargeld-controle.webp"><img src="img/04-jaargeld-controle.webp" width="1600" height="1000" loading="lazy" alt="Nieuw jaargeld invoeren met de controle eronder"></a><figcaption>Nieuw jaargeld met de controle.</figcaption></figure>
+<figure><a href="img/06-wachtlijst.webp"><img src="img/06-wachtlijst.webp" width="1600" height="1000" loading="lazy" alt="Wachtlijst met de vrije plaatsen"></a><figcaption>Wachtlijst met vrije plaatsen.</figcaption></figure>
+<figure class="telefoon"><a href="img/07-meterstanden-telefoon.webp"><img src="img/07-meterstanden-telefoon.webp" width="520" height="1125" loading="lazy" alt="Meterstanden van stroom, water en gas invoeren op de telefoon"></a><figcaption>Meterstanden opnemen op de telefoon.</figcaption></figure>
+<figure><a href="img/03-jaarplaatsen.webp"><img src="img/03-jaarplaatsen.webp" width="1600" height="1000" loading="lazy" alt="Alle jaarplaatsen met jaargeld, termijnen en verbruik"></a><figcaption>Alle jaarplaatsen met jaargeld, termijnen en verbruik.</figcaption></figure>
+</div>
+
+<h2>Voor de jaarplaatshouder</h2>
+<ul class="punten">
+<li>Inloggen met een code per e-mail, zonder wachtwoord.</li>
+<li>Overeenkomst en facturen met hun status.</li>
+<li>Een open termijn direct betalen via Mollie, bijvoorbeeld met iDEAL.</li>
+<li>Verbruik van stroom, water en gas per periode.</li>
+<li>Mededelingen van het park bovenaan.</li>
+</ul>
+<div class="beelden">
+<figure><a href="img/09-portaal.webp"><img src="img/09-portaal.webp" width="1600" height="1000" loading="lazy" alt="Portaal van de jaarplaatshouder met mededelingen van het park en de gegevens van de plaats"></a><figcaption>Het portaal met mededelingen bovenaan.</figcaption></figure>
+<figure><a href="img/10-portaal-facturen-verbruik.webp"><img src="img/10-portaal-facturen-verbruik.webp" width="1600" height="1000" loading="lazy" alt="Facturen en verbruik in het portaal van de jaarplaatshouder"></a><figcaption>Facturen en verbruik.</figcaption></figure>
+</div>
+
+<h2>Zelf proberen</h2>
+<p>Een klik op Demo starten maakt een eigen kopie van het park. Daarna zijn het beheer en het portaal van een jaarplaatshouder te bekijken; de code om in te loggen verschijnt op het scherm. Wat er in de demo verandert, ziet niemand anders. Na vier uur verdwijnt alles weer. Betalen gaat via Mollie in testmodus: er gaat geen echt geld over. Per dag kan een beperkt aantal demo's starten.</p>
+<p><a class="demo-link" href="https://demo-voorbeeldhoeve.pages.dev">Naar de demo: demo-voorbeeldhoeve.pages.dev →</a></p>
+
+<h2>Bij een echt park</h2>
+<p>Bij een echt park haalt het systeem de plaatsen, houders, facturen en meterstanden uit het eigen boekingssysteem van het park. Het park houdt zelf de regie over de betalingen in een eigen Mollie-account.</p>
+<div class="afsluiting"><p>Een eigen versie voor het park? Of een ander idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
+<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
+<a class="terug" href="../">← Terug naar de startpagina</a>
+<footer>VDLIntelligence | KvK 66394597</footer>
+</main></body></html>
