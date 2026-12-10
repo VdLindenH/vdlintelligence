@@ -11,28 +11,67 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../werkwijze.css">
 <style>:root { --foto: url("../img/achtergrond.webp"); }
-  .melding { margin:0 0 1.4rem; padding:.7rem 1rem; border-left:3px solid var(--accent); border-radius:0 10px 10px 0;
+  body { font-size:1.0625rem; line-height:1.6; }
+  .breed { max-width:76rem; margin:0 auto; padding:clamp(28px,6vh,64px) max(20px,4vw) 48px; }
+  .label { margin:0 0 .5rem; font-family:var(--mono); font-weight:500; font-size:.8125rem; text-transform:uppercase; letter-spacing:.12em; color:var(--zacht); }
+  h1 { font-weight:500; font-size:clamp(1.75rem,3.2vw,2.5rem); text-wrap:balance; margin:0 0 1rem; }
+  .intro { font-size:1.0625rem; margin:0 0 1.1rem; }
+  .melding { margin:0; padding:.7rem 1rem; border-left:3px solid var(--accent); border-radius:0 10px 10px 0;
     background:rgba(15,111,122,.25); color:var(--zacht); font-size:.9375rem; }
-  .video { margin:1.6rem 0 0; }
-  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:12px; border:1px solid var(--lijn); background:#0d1a21; }
-  figcaption { margin-top:.45rem; font-size:.875rem; color:var(--zacht); }
-  .naast { display:grid; grid-template-columns:1fr 200px; gap:1.6rem; align-items:start; }
-  .telefoon { margin:0; }
-  .telefoon img { display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--lijn); }
+  .video { margin:0; }
+  .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:14px; border:1px solid var(--lijn);
+    background:#0d1a21; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  figcaption { margin-top:.5rem; font-size:.875rem; color:var(--zacht); }
   .hoofdstukken { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0 0; padding:0; list-style:none; }
   .hoofdstukken button { font:inherit; font-size:.8125rem; color:var(--ink); background:rgba(15,111,122,.35); border:1px solid var(--lijn);
-    border-radius:999px; padding:.2rem .7rem; cursor:pointer; text-shadow:none; }
-  .hoofdstukken button:hover { border-color:var(--accent); }
+    border-radius:999px; padding:.2rem .7rem; cursor:pointer; text-shadow:none; transition:border-color .15s, background .15s, transform .15s; }
+  .hoofdstukken button:hover { border-color:var(--accent); background:rgba(15,111,122,.6); transform:translateY(-1px); }
   .hoofdstukken button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .hoofdstukken span { font-family:var(--mono); color:var(--accent); margin-left:.35rem; }
-  .demo-link { font-family:var(--kop); font-weight:600; font-size:1.125rem; color:var(--accent); }
+  .kaarten { margin-top:3.2rem; }
+  .kaart { position:relative; padding:1.4rem 1.5rem 1.5rem; border:1px solid var(--lijn); border-radius:18px;
+    background:rgba(8,22,30,.62); backdrop-filter:blur(3px); overflow:hidden; }
+  .kaart::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#0f6f7a,var(--accent)); }
+  .kaart h2 { margin:0 0 .9rem; font-family:var(--kop); font-weight:500; font-size:1.375rem; letter-spacing:-.01em; }
+  .kaart p:last-child { margin-bottom:0; }
+  ul.punten { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
+  ul.punten li { position:relative; padding-left:1.35rem; }
+  ul.punten li::before { content:""; position:absolute; left:0; top:.55em; width:.55rem; height:.55rem; border-radius:2px; background:var(--accent); }
+  .telefoon { margin:0; text-align:center; }
+  .telefoon img { display:block; width:100%; max-width:220px; height:auto; margin:0 auto; border-radius:22px; border:6px solid #0b151b;
+    box-shadow:0 20px 45px rgba(0,0,0,.5), 0 0 0 1px var(--lijn); }
+  .proberen { border-color:var(--accent); background:rgba(15,111,122,.28); }
+  .demo-link { display:inline-block; margin-top:.3rem; font-family:var(--kop); font-weight:600; font-size:1.125rem; color:var(--accent); }
   .demo-link:hover { text-decoration:none; }
-  @media (max-width: 640px) { .naast { grid-template-columns:1fr; } .telefoon { max-width:220px; } }
+  .heel { white-space:nowrap; }
+  .afsluiting { margin-top:2rem; }
+  .terug { margin-top:2.4rem; }
+  .vervolg { margin-top:1.4rem; }
+  @media (min-width: 960px) {
+    .held { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:3rem; align-items:center; }
+    .kaarten { display:grid; grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr); gap:2rem; align-items:stretch; }
+    .kaarten .telefoon { align-self:center; }
+    .telefoon img { transform:rotate(-4deg); transition:transform .3s; }
+    .telefoon:hover img { transform:rotate(0deg) scale(1.03); }
+    .vervolg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:stretch; }
+    .afsluiting { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+    .afsluiting p { margin:0; }
+  }
+  @media (max-width: 959px) {
+    .held .video { margin-top:1.6rem; }
+    .kaarten { display:grid; gap:1.4rem; }
+    .vervolg { display:grid; gap:1.4rem; }
+  }
 </style>
-</head><body><main class="kolom">
+</head><body><main class="breed">
+<section class="held">
+<div>
+<p class="label">Voorbeeld van maatwerk</p>
 <h1>Jaarplaatsen beheren: een voorbeeld voor een camping</h1>
-<p class="melding">Voorbeeld van maatwerk met een fictief park. Werkt met demogegevens; bij een echt park wordt het gekoppeld aan het eigen boekingssysteem.</p>
 <p class="intro">Camping De Voorbeeldhoeve heeft veertig jaarplaatsen en een wachtlijst. Het park beheert jaargeld, termijnen, meterstanden en mededelingen op één plek. De jaarplaatshouder ziet in een eigen portaal de facturen, betaalt online en volgt het eigen verbruik.</p>
+<p class="melding">Voorbeeld van maatwerk met een fictief park. Werkt met demogegevens; bij een echt park wordt het gekoppeld aan het eigen boekingssysteem.</p>
+</div>
+<div>
 <figure class="video">
 <video controls playsinline muted preload="none" poster="img/video-poster.webp" width="1920" height="1080">
 <source src="demo-voorbeeldhoeve.mp4" type="video/mp4">
@@ -51,20 +90,25 @@
 <li><button type="button" data-t="132">Betalen<span>2:12</span></button></li>
 <li><button type="button" data-t="165">Verbruik<span>2:45</span></button></li>
 </ul>
+</div>
+</section>
 
+<section class="kaarten">
+<div class="kaart">
+<p class="label">Beheer</p>
 <h2>Voor het park</h2>
-<div class="naast">
 <ul class="punten">
 <li>Overzicht per jaarplaats: houder, jaargeld, betaalde en open termijnen en verbruik.</li>
-<li>Waarschuwingen volgens de RECRON-voorwaarden voor vaste plaatsen (versie 2016): het nieuwe jaargeld drie maanden voor het einde van het overeenkomstjaar bekendmaken, een aanmerkelijke verhoging achttien maanden vooraf aankondigen en de termijn van twee weken na een aanmaning.</li>
-<li>Nieuw jaargeld getoetst: boven 10% verhoging vraagt de app om een onderbouwing.</li>
+<li>Een waarschuwing als een termijn uit de RECRON-voorwaarden voor vaste plaatsen dreigt te verlopen, bijvoorbeeld voor het bekendmaken van het nieuwe jaargeld of na een aanmaning.</li>
+<li>Nieuw jaargeld getoetst: bij een grote verhoging vraagt de app om een onderbouwing.</li>
 <li>Een vrije plaats aanbieden aan de eerste op de wachtlijst bij wie de plaats past.</li>
 <li>Meterstanden opnemen op de telefoon, bij de plaats zelf. De app rekent het verbruik uit en let op typfouten.</li>
 <li>Mededelingen voor alle jaarplaatshouders.</li>
 </ul>
-<figure class="telefoon"><img src="img/07-meterstanden-telefoon.webp" width="520" height="1125" loading="lazy" alt="Meterstanden van stroom, water en gas invoeren op de telefoon"><figcaption>Meterstanden opnemen op de telefoon.</figcaption></figure>
 </div>
-
+<figure class="telefoon"><img src="img/07-meterstanden-telefoon.webp" width="520" height="1125" loading="lazy" alt="Meterstanden van stroom, water en gas invoeren op de telefoon"><figcaption>Meterstanden opnemen op de telefoon.</figcaption></figure>
+<div class="kaart">
+<p class="label">Portaal</p>
 <h2>Voor de jaarplaatshouder</h2>
 <ul class="punten">
 <li>Inloggen met een code per e-mail, zonder wachtwoord.</li>
@@ -73,13 +117,21 @@
 <li>Verbruik van stroom, water en gas per periode.</li>
 <li>Mededelingen van het park bovenaan.</li>
 </ul>
+</div>
+</section>
 
+<section class="vervolg">
+<div class="kaart proberen">
 <h2>Zelf proberen</h2>
 <p>Een klik op Demo starten maakt een eigen kopie van het park. Daarna zijn het beheer en het portaal van een jaarplaatshouder te bekijken; de code om in te loggen verschijnt op het scherm. Wat er in de demo verandert, ziet niemand anders. Na vier uur verdwijnt alles weer. Betalen gaat via Mollie in testmodus: er gaat geen echt geld over. Per dag kan een beperkt aantal demo's starten.</p>
-<p><a class="demo-link" href="https://demo-voorbeeldhoeve.pages.dev">Naar de demo: demo-voorbeeldhoeve.pages.dev →</a></p>
-
+<p><a class="demo-link" href="https://demo-voorbeeldhoeve.pages.dev">Naar de demo: <span class="heel">demo-voorbeeldhoeve.pages.dev →</span></a></p>
+</div>
+<div class="kaart">
 <h2>Bij een echt park</h2>
 <p>Bij een echt park haalt het systeem de plaatsen, houders, facturen en meterstanden uit het eigen boekingssysteem van het park. Het park houdt zelf de regie over de betalingen in een eigen Mollie-account.</p>
+</div>
+
+</section>
 <div class="afsluiting"><p>Een eigen versie voor het park? Of een ander idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
 <a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
 <a class="terug" href="../">← Terug naar de startpagina</a>
