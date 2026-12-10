@@ -16,15 +16,18 @@
   .video { margin:1.6rem 0 0; }
   .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:12px; border:1px solid var(--lijn); background:#0d1a21; }
   figcaption { margin-top:.45rem; font-size:.875rem; color:var(--zacht); }
-  .beelden { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin:1.4rem 0 0; }
-  .beelden figure { margin:0; }
-  .beelden img { display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--lijn); }
-  .beelden .breed { grid-column:1 / -1; }
-  .beelden .telefoon img { max-width:240px; }
-  .beelden a:focus-visible img { outline:2px solid var(--accent); outline-offset:3px; }
+  .naast { display:grid; grid-template-columns:1fr 200px; gap:1.6rem; align-items:start; }
+  .telefoon { margin:0; }
+  .telefoon img { display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--lijn); }
+  .hoofdstukken { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0 0; padding:0; list-style:none; }
+  .hoofdstukken button { font:inherit; font-size:.8125rem; color:var(--ink); background:rgba(15,111,122,.35); border:1px solid var(--lijn);
+    border-radius:999px; padding:.2rem .7rem; cursor:pointer; text-shadow:none; }
+  .hoofdstukken button:hover { border-color:var(--accent); }
+  .hoofdstukken button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .hoofdstukken span { font-family:var(--mono); color:var(--accent); margin-left:.35rem; }
   .demo-link { font-family:var(--kop); font-weight:600; font-size:1.125rem; color:var(--accent); }
   .demo-link:hover { text-decoration:none; }
-  @media (max-width: 640px) { .beelden { grid-template-columns:1fr; } }
+  @media (max-width: 640px) { .naast { grid-template-columns:1fr; } .telefoon { max-width:220px; } }
 </style>
 </head><body><main class="kolom">
 <h1>Jaarplaatsen beheren: een voorbeeld voor een camping</h1>
@@ -36,8 +39,21 @@
 </video>
 <figcaption>In drie minuten door het beheer en het portaal.</figcaption>
 </figure>
+<ul class="hoofdstukken" aria-label="Hoofdstukken in de video">
+<li><button type="button" data-t="17">Waarschuwingen<span>0:17</span></button></li>
+<li><button type="button" data-t="34">Jaarplaatsen<span>0:34</span></button></li>
+<li><button type="button" data-t="43">Jaargeld<span>0:43</span></button></li>
+<li><button type="button" data-t="60">Tijdlijn<span>1:00</span></button></li>
+<li><button type="button" data-t="68">Wachtlijst<span>1:08</span></button></li>
+<li><button type="button" data-t="77">Meterstanden<span>1:17</span></button></li>
+<li><button type="button" data-t="104">Mededelingen<span>1:44</span></button></li>
+<li><button type="button" data-t="120">Portaal<span>2:00</span></button></li>
+<li><button type="button" data-t="132">Betalen<span>2:12</span></button></li>
+<li><button type="button" data-t="165">Verbruik<span>2:45</span></button></li>
+</ul>
 
 <h2>Voor het park</h2>
+<div class="naast">
 <ul class="punten">
 <li>Overzicht per jaarplaats: houder, jaargeld, betaalde en open termijnen en verbruik.</li>
 <li>Waarschuwingen volgens de RECRON-voorwaarden voor vaste plaatsen (versie 2016): het nieuwe jaargeld drie maanden voor het einde van het overeenkomstjaar bekendmaken, een aanmerkelijke verhoging achttien maanden vooraf aankondigen en de termijn van twee weken na een aanmaning.</li>
@@ -46,12 +62,7 @@
 <li>Meterstanden opnemen op de telefoon, bij de plaats zelf. De app rekent het verbruik uit en let op typfouten.</li>
 <li>Mededelingen voor alle jaarplaatshouders.</li>
 </ul>
-<div class="beelden">
-<figure class="breed"><a href="img/02-overzicht-waarschuwingen.webp"><img src="img/02-overzicht-waarschuwingen.webp" width="1600" height="1000" loading="lazy" alt="Overzicht van de jaarplaatsen met bezetting, jaargeld, openstaande bedragen en waarschuwingen"></a><figcaption>Overzicht met waarschuwingen.</figcaption></figure>
-<figure><a href="img/04-jaargeld-controle.webp"><img src="img/04-jaargeld-controle.webp" width="1600" height="1000" loading="lazy" alt="Nieuw jaargeld invoeren met de controle eronder"></a><figcaption>Nieuw jaargeld met de controle.</figcaption></figure>
-<figure><a href="img/06-wachtlijst.webp"><img src="img/06-wachtlijst.webp" width="1600" height="1000" loading="lazy" alt="Wachtlijst met de vrije plaatsen"></a><figcaption>Wachtlijst met vrije plaatsen.</figcaption></figure>
-<figure class="telefoon"><a href="img/07-meterstanden-telefoon.webp"><img src="img/07-meterstanden-telefoon.webp" width="520" height="1125" loading="lazy" alt="Meterstanden van stroom, water en gas invoeren op de telefoon"></a><figcaption>Meterstanden opnemen op de telefoon.</figcaption></figure>
-<figure><a href="img/03-jaarplaatsen.webp"><img src="img/03-jaarplaatsen.webp" width="1600" height="1000" loading="lazy" alt="Alle jaarplaatsen met jaargeld, termijnen en verbruik"></a><figcaption>Alle jaarplaatsen met jaargeld, termijnen en verbruik.</figcaption></figure>
+<figure class="telefoon"><img src="img/07-meterstanden-telefoon.webp" width="520" height="1125" loading="lazy" alt="Meterstanden van stroom, water en gas invoeren op de telefoon"><figcaption>Meterstanden opnemen op de telefoon.</figcaption></figure>
 </div>
 
 <h2>Voor de jaarplaatshouder</h2>
@@ -62,10 +73,6 @@
 <li>Verbruik van stroom, water en gas per periode.</li>
 <li>Mededelingen van het park bovenaan.</li>
 </ul>
-<div class="beelden">
-<figure><a href="img/09-portaal.webp"><img src="img/09-portaal.webp" width="1600" height="1000" loading="lazy" alt="Portaal van de jaarplaatshouder met mededelingen van het park en de gegevens van de plaats"></a><figcaption>Het portaal met mededelingen bovenaan.</figcaption></figure>
-<figure><a href="img/10-portaal-facturen-verbruik.webp"><img src="img/10-portaal-facturen-verbruik.webp" width="1600" height="1000" loading="lazy" alt="Facturen en verbruik in het portaal van de jaarplaatshouder"></a><figcaption>Facturen en verbruik.</figcaption></figure>
-</div>
 
 <h2>Zelf proberen</h2>
 <p>Een klik op Demo starten maakt een eigen kopie van het park. Daarna zijn het beheer en het portaal van een jaarplaatshouder te bekijken; de code om in te loggen verschijnt op het scherm. Wat er in de demo verandert, ziet niemand anders. Na vier uur verdwijnt alles weer. Betalen gaat via Mollie in testmodus: er gaat geen echt geld over. Per dag kan een beperkt aantal demo's starten.</p>
@@ -77,4 +84,16 @@
 <a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
 <a class="terug" href="../">← Terug naar de startpagina</a>
 <footer>VDLIntelligence | KvK 66394597</footer>
-</main></body></html>
+</main>
+<script>
+document.querySelectorAll('.hoofdstukken button').forEach(function (k) {
+  k.addEventListener('click', function () {
+    var v = document.querySelector('.video video'), t = Number(k.dataset.t);
+    if (v.readyState >= 1) { v.currentTime = t; }
+    else { v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true }); }
+    v.play();
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+</script>
+</body></html>
