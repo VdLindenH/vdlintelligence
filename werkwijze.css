@@ -48,6 +48,7 @@ h3 { margin:1.6rem 0 .4rem; font-family:var(--kop); font-weight:500; font-size:1
 .mail:hover, .terug:hover { text-decoration:underline; }
 .terug { display:inline-block; margin-top:2rem; font-family:var(--mono); font-size:.875rem; color:var(--accent); text-decoration:none; }
 footer { margin-top:1.6rem; font-family:var(--mono); font-size:.75rem; color:var(--zacht); }
+footer a { color:inherit; } footer a:hover { color:var(--accent); }
 a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
 @media (max-width: 640px) {
   .tabel thead { display:none; }

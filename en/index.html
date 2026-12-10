@@ -8,9 +8,7 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   /* Layout: twee groepen los op een foto (CC0, Daderot, Wikimedia Commons); rol linksboven, apps rechtsonder, contact onderaan in het midden. */
   :root { --ink:#ffffff; --zacht:rgba(255,255,255,.82); --accent:#8fe0e6; --lijn:rgba(255,255,255,.28);
@@ -62,6 +60,7 @@
   .mail:hover { text-decoration:underline; }
   a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
   footer { margin-top:.25rem; font-family:var(--mono); font-size:.75rem; color:var(--zacht); }
+  footer a { color:inherit; } footer a:hover { color:var(--accent); }
   .fotobron a { color:inherit; }
   .app-taal { margin-left:.45rem; font-family:var(--mono); font-weight:500; font-size:.6875rem; letter-spacing:.04em; padding:.05rem .4rem;
     border:1px solid var(--lijn); border-radius:999px; color:var(--zacht); vertical-align:2px; text-shadow:none; }
@@ -117,6 +116,6 @@
   <section class="groep contact">
     <h2>Contact</h2>
     <a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a>
-    <footer>VDLIntelligence, the Netherlands | Chamber of Commerce 66394597</footer>
+    <footer>VDLIntelligence, the Netherlands | Chamber of Commerce 66394597 | <a href="../privacy/">Privacy</a></footer>
   </section>
 </main></body></html>

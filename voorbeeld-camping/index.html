@@ -6,9 +6,7 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../werkwijze.css">
 <style>:root { --foto: url("../img/achtergrond.webp"); }
   body { font-size:1.0625rem; line-height:1.6; }
@@ -52,10 +50,10 @@
   .demo-link { display:inline-flex; flex-direction:column; align-items:flex-start; gap:.15rem; padding:.85rem 1.4rem; border-radius:14px;
     background:var(--accent); color:#0d1a21; font-family:var(--kop); font-weight:600; font-size:1.25rem; text-decoration:none; text-shadow:none;
     box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .15s, box-shadow .15s; justify-self:start; }
-  .demo-link span { font-family:var(--mono); font-weight:500; font-size:.8125rem; white-space:nowrap; }
   .demo-link:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(0,0,0,.45); }
   .demo-link:focus-visible { outline:2px solid #fff; outline-offset:3px; }
   .afsluiting { margin-top:2rem; }
+  .ervaring { font-size:.9375rem; color:var(--zacht); }
   .terug { margin-top:2.4rem; }
   .vervolg { margin-top:2rem; }
   @media (min-width: 960px) {
@@ -84,29 +82,30 @@
 <main class="breed">
 <section class="held">
 <p class="label">Voorbeeld van maatwerk</p>
-<h1>Jaarplaatsen beheren: een voorbeeld voor een camping</h1>
-<p class="intro">Camping De Voorbeeldhoeve heeft veertig jaarplaatsen en een wachtlijst. Het park beheert jaargeld, termijnen, meterstanden en mededelingen op één plek. De jaarplaatshouder ziet in een eigen portaal de facturen, betaalt online en volgt het eigen verbruik.</p>
+<h1>Wat maatwerk een park oplevert: jaarplaatsen, jaargeld en betalingen op één plek</h1>
+<p class="intro">Camping De Voorbeeldhoeve heeft veertig jaarplaatsen en een wachtlijst. In het beheer staan jaargeld, termijnen, meterstanden en mededelingen bij elkaar. De jaarplaatshouder logt in op een eigen portaal: een eigen inlogomgeving met de facturen, online betalen en het eigen verbruik.</p>
 <p class="demo-kort">Meteen zelf proberen? <a href="https://demo-voorbeeldhoeve.pages.dev">Demo →</a></p>
 <div class="kijken">
 <figure class="video">
 <video controls playsinline muted preload="none" poster="img/video-poster.webp" width="1920" height="1080">
-<source src="demo-voorbeeldhoeve.mp4" type="video/mp4">
+<source src="demo-voorbeeldhoeve-v6.mp4" type="video/mp4">
+<track kind="captions" srclang="nl" label="Nederlands" src="demo-voorbeeldhoeve-v6.vtt">
 </video>
 <figcaption>In drie minuten door het beheer en het portaal.</figcaption>
 </figure>
 <nav class="hs">
 <p class="label" id="hs-kop">Hoofdstukken</p>
 <ul class="hoofdstukken" aria-labelledby="hs-kop">
-<li><button type="button" data-t="17">Waarschuwingen<span>0:17</span></button></li>
-<li><button type="button" data-t="34">Jaarplaatsen<span>0:34</span></button></li>
-<li><button type="button" data-t="43">Jaargeld<span>0:43</span></button></li>
-<li><button type="button" data-t="60">Tijdlijn<span>1:00</span></button></li>
-<li><button type="button" data-t="68">Wachtlijst<span>1:08</span></button></li>
-<li><button type="button" data-t="77">Meterstanden<span>1:17</span></button></li>
-<li><button type="button" data-t="104">Mededelingen<span>1:44</span></button></li>
-<li><button type="button" data-t="120">Portaal<span>2:00</span></button></li>
-<li><button type="button" data-t="132">Betalen<span>2:12</span></button></li>
-<li><button type="button" data-t="165">Verbruik<span>2:45</span></button></li>
+<li><button type="button" data-t="16">Waarschuwingen<span>0:16</span></button></li>
+<li><button type="button" data-t="32">Jaarplaatsen<span>0:32</span></button></li>
+<li><button type="button" data-t="41">Jaargeld<span>0:41</span></button></li>
+<li><button type="button" data-t="66">Tijdlijn<span>1:06</span></button></li>
+<li><button type="button" data-t="73">Wachtlijst<span>1:13</span></button></li>
+<li><button type="button" data-t="84">Meterstanden<span>1:24</span></button></li>
+<li><button type="button" data-t="110">Mededelingen<span>1:50</span></button></li>
+<li><button type="button" data-t="125">Portaal<span>2:05</span></button></li>
+<li><button type="button" data-t="138">Betalen<span>2:18</span></button></li>
+<li><button type="button" data-t="172">Verbruik<span>2:52</span></button></li>
 </ul>
 </nav>
 </div>
@@ -115,9 +114,9 @@
 <div>
 <p class="label">Zelf proberen</p>
 <h2 id="proberen-kop">Het park en het portaal zelf bekijken</h2>
-<p>Een klik op Demo starten maakt een eigen kopie van het park. Daarna zijn het beheer en het portaal van een jaarplaatshouder te bekijken; de code om in te loggen verschijnt op het scherm. Wat er in de demo verandert, ziet niemand anders. Na vier uur verdwijnt alles weer. Betalen gaat via Mollie in testmodus: er gaat geen echt geld over. Per dag kan een beperkt aantal demo's starten.</p>
+<p>Een klik op Demo starten maakt een eigen kopie van het park. Daarna zijn het beheer en het portaal van een jaarplaatshouder te bekijken; de code om in te loggen verschijnt op het scherm. Wat er in de demo verandert, ziet niemand anders. Na vier uur verdwijnt alles weer. Betalen gaat via Mollie in testmodus: dat zijn proefbetalingen en er gaat geen echt geld over. Per dag kan een beperkt aantal demo's starten.</p>
 </div>
-<a class="demo-link" href="https://demo-voorbeeldhoeve.pages.dev">Naar de demo<span>demo-voorbeeldhoeve.pages.dev →</span></a>
+<a class="demo-link" href="https://demo-voorbeeldhoeve.pages.dev">Demo openen →</a>
 </section>
 
 <section class="kaarten">
@@ -126,7 +125,7 @@
 <h2>Voor het park</h2>
 <ul class="punten">
 <li>Overzicht per jaarplaats: houder, jaargeld, betaalde en open termijnen en verbruik.</li>
-<li>Een waarschuwing als een termijn uit de RECRON-voorwaarden voor vaste plaatsen dreigt te verlopen, bijvoorbeeld voor het bekendmaken van het nieuwe jaargeld of na een aanmaning.</li>
+<li>Een waarschuwing als een termijn uit de RECRON-voorwaarden voor vaste plaatsen dreigt te verlopen, bijvoorbeeld voor het bekendmaken van het nieuwe jaargeld of na een sommatie.</li>
 <li>Nieuw jaargeld getoetst: bij een grote verhoging vraagt de app om een onderbouwing.</li>
 <li>Een vrije plaats aanbieden aan de eerste op de wachtlijst bij wie de plaats past.</li>
 <li>Meterstanden opnemen op de telefoon, bij de plaats zelf. De app rekent het verbruik uit en let op typfouten.</li>
@@ -152,11 +151,12 @@
 <h2>Bij een echt park</h2>
 <p>Bij een echt park haalt het systeem de plaatsen, houders, facturen en meterstanden uit het eigen boekingssysteem van het park. Het park houdt zelf de regie over de betalingen in een eigen Mollie-account.</p>
 </div>
-<div class="afsluiting"><p>Een eigen versie voor het park? Of een ander idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
-<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a></div>
+<div class="afsluiting"><p>Een eigen versie voor het park? Of een ander idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken. Na een korte kennismaking over het park volgt een voorstel met vaste prijs.</p>
+<a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a>
+<p class="ervaring">VDLIntelligence bouwt met ruim 25 jaar ervaring in software en data, het grootste deel als data-engineer voor bedrijven als ProRail, KPN, KLM en ING.</p></div>
 </section>
 <a class="terug" href="../">← Terug naar de startpagina</a>
-<footer>VDLIntelligence | KvK 66394597</footer>
+<footer>VDLIntelligence | KvK 66394597 | <a href="../privacy/">Privacy</a></footer>
 </main>
 <script>
 document.querySelectorAll('.hoofdstukken button').forEach(function (k) {

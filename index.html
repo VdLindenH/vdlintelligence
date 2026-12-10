@@ -8,9 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* Layout: twee groepen los op een foto (CC0, Daderot, Wikimedia Commons); rol linksboven, apps rechtsonder, contact onderaan in het midden. */
   :root { --ink:#ffffff; --zacht:rgba(255,255,255,.82); --accent:#8fe0e6; --lijn:rgba(255,255,255,.28);
@@ -62,6 +60,9 @@
   .mail:hover { text-decoration:underline; }
   a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
   footer { margin-top:.25rem; font-family:var(--mono); font-size:.75rem; color:var(--zacht); }
+  .apps h2.tweede { margin-top:1.6rem; }
+  .apps .meer { margin-top:0; justify-self:start; }
+  footer a { color:inherit; } footer a:hover { color:var(--accent); }
   .fotobron a { color:inherit; }
   .app-taal { margin-left:.45rem; font-family:var(--mono); font-weight:500; font-size:.6875rem; letter-spacing:.04em; padding:.05rem .4rem;
     border:1px solid var(--lijn); border-radius:999px; color:var(--zacht); vertical-align:2px; text-shadow:none; }
@@ -93,6 +94,7 @@
     <h1>Apps en webapps</h1>
     <p class="ondertitel">Van idee tot werkend product</p>
     <p class="intro">VDLIntelligence bouwt apps die een concreet probleem oplossen voor een duidelijke groep gebruikers, van particulieren tot vakmensen en bedrijven. Waar AI het werk sneller of makkelijker maakt, zit het&nbsp;erin.</p>
+    <p class="intro">VDLIntelligence bouwt met ruim 25 jaar ervaring in software en data, het grootste deel als data-engineer voor bedrijven als ProRail, KPN, KLM en&nbsp;ING.</p>
     <p class="intro">Een app of webapp laten ontwikkelen? Of een eigen idee realiseren?<br>Neem contact op om de mogelijkheden te bespreken.</p>
     <h2>Technieken</h2>
     <div class="expertise">
@@ -103,9 +105,15 @@
   </section>
 
   <section class="groep apps">
-    <h2>Producten</h2>
+    <h2>Maatwerk</h2>
+    <p class="noot">Een app of webapp op maat voor een bedrijf, gebouwd rond de eigen werkwijze en de eigen gegevens.</p>
     <ul class="applijst">
       <li><a href="voorbeeld-camping/"><span class="app-naam">Jaarplaatsen beheren<span class="app-taal">voorbeeld</span></span><span class="app-wat">maatwerk voor campings en vakantieparken, met video en een demo om zelf te proberen</span><span class="app-url">bekijken →</span></a></li>
+    </ul>
+    <a class="meer" href="werkwijze/">Werkwijze →</a>
+    <h2 class="tweede">Eigen apps</h2>
+    <p class="noot">Zelf ontworpen, gebouwd en gepubliceerd.</p>
+    <ul class="applijst">
       <li><a href="https://canopynote.com"><span class="app-naam">CanopyNote<span class="app-taal">EN</span></span><span class="app-wat">boomschema en rapport voor boomadviseurs</span><span class="app-url">canopynote.com ↗</span></a><a class="app-ai" href="werkwijze/#canopynote">AI-aanpak →</a></li>
       <li><a href="https://verhuurmap.nl"><span class="app-naam">Verhuurmap</span><span class="app-wat">tools voor particuliere verhuurders</span><span class="app-url">verhuurmap.nl ↗</span></a></li>
       <li><a href="https://specsmapper.com/nl/"><span class="app-naam">SpecsMapper<span class="app-taal">NL · EN · DE</span></span><span class="app-wat">webapp die pdf-datasheets omzet naar ETIM-productdata, voor fabrikanten en importeurs</span><span class="app-url">specsmapper.com ↗</span></a><a class="app-ai" href="werkwijze/#specsmapper">AI-aanpak →</a></li>
@@ -118,6 +126,6 @@
   <section class="groep contact">
     <h2>Contact</h2>
     <a class="mail" href="mailto:contact@vdlintelligence.nl">contact@vdlintelligence.nl</a>
-    <footer>VDLIntelligence | KvK 66394597</footer>
+    <footer>VDLIntelligence | KvK 66394597 | <a href="privacy/">Privacy</a></footer>
   </section>
 </main></body></html>
